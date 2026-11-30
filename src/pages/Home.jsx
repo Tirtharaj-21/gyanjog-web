@@ -5,6 +5,8 @@ import Banner from "../components/Banner";
 import Trust from "../components/Trust";
 import Reviews from "../components/Reviews";
 import SEO from "../components/SEO";
+import ChairmanPage from "./ChairmanPage";
+import Team from "../components/Team";
 
 export default function Home() {
   return (
@@ -20,6 +22,7 @@ export default function Home() {
       <Highlights />
       <Trust />
       <Stats />
+      <Team />
       <Reviews />
     </main>
   );

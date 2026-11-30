@@ -1989,15 +1989,19 @@ textarea:focus {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  gap: 50px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 100%;
 }
 
 /* Admission form card */
 
 .contact-form-card {
   background: #fff;
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
   border: 1px solid #e1eaf4;
   border-radius: 26px;
   padding: 48px;
