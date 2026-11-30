@@ -1,9 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+
 function Banner() {
   return (
     <>
-      {/* ===== Gyanjog Mission Banner ===== */}
       <section id="home" className="mission-banner">
         <div className="mission-overlay">
           <div className="wrap mission-content">
@@ -22,13 +23,15 @@ function Banner() {
             </p>
 
             <div className="actions">
-              <a className="btn btn-gold" href="#courses">
+              <Link className="btn btn-gold" to="/courses">
                 Explore courses <ArrowUpRight size={17} />
-              </a>
-              <a className="btn btn-ghost" href="#contact">
+              </Link>
+
+              <Link className="btn btn-ghost" to="/contact">
                 Talk to an admissions counsellor
-              </a>
+              </Link>
             </div>
+
             <div className="mission-line"></div>
           </div>
         </div>
@@ -36,4 +39,5 @@ function Banner() {
     </>
   );
 }
+
 export default Banner;

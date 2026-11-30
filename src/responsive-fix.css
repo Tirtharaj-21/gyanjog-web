@@ -1,0 +1,117 @@
+/* =========================================
+   FULL RESPONSIVE FIX (paste last)
+========================================= */
+
+/* 1. No sideways scroll (clip keeps the sticky header working) */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img, video, svg, iframe { max-width: 100%; }
+
+/* 2. Remove the global 40px top padding on every .wrap */
+.wrap { padding-top: 0; }
+
+/* 3. HIGHLIGHTS SLIDER: the real overflow cause */
+.sl-bar   { overflow: hidden; }
+.sl-cap   { min-width: 0; }
+.sl-ctl   { max-width: 100%; flex-wrap: wrap; }
+
+@media (max-width: 700px) {
+  .sl-bar { flex-direction: column; align-items: flex-start; }
+  .sl-ctl { width: 100%; justify-content: center; gap: 8px; }
+  .sl-ctl .dot    { width: 8px; height: 8px; }
+  .sl-ctl .dot.on { width: 22px; }
+  .sl-ctl button:not(.dot) { width: 38px; height: 38px; flex: none; }
+}
+
+/* 4. Let grid/flex children shrink so long text can't widen the page */
+.hero-grid > *, .about > *, .contact-grid > *, .leader > *,
+.foot-grid > *, .footer-grid > *, .branch-grid > *, .faculty > *,
+.govt-grid > *, .review-grid > *, .inst > *, .course-list > li > * {
+  min-width: 0;
+}
+
+h1, h2, h3, p, strong, small, blockquote, figcaption {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 1000px) {
+  .hero-grid, .about, .contact-grid, .leader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .course-list > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .inst, .govt-grid, .review-grid, .row, .foot-grid, .footer-grid,
+  .faculty, .video-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .branch-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 5. Hero */
+.facts { flex-wrap: wrap; }
+
+/* 6. Mission banner (your screenshot) */
+@media (max-width: 700px) {
+  .mission-overlay {
+    display: block;
+    min-height: 0;
+    padding: 70px 0 50px;
+  }
+  .mission-content {
+    width: calc(100% - 32px);
+    max-width: none;
+    margin-inline: auto;
+    padding: 0;
+  }
+}
+
+/* 7. Header is sticky, so pages no longer need a fixed-header offset */
+.hero { padding-top: clamp(40px, 7vw, 88px); }
+.mission-content { padding-top: 60px; }
+.gj-page, .ch-page { padding-top: 60px; padding-bottom: 60px; }
+.prof-details-page, .govt-course-details-page, .courses-subpage { padding-top: 40px; }
+html { scroll-padding-top: 130px; }
+
+/* 8. Mobile Chrome address bar */
+@media (max-width: 1180px) {
+  .links { max-height: calc(100dvh - 150px); }
+}
+.lightbox img { max-height: 80dvh; }
+
+/* 9. Tap targets and safe area */
+.wa { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.gallery-dots button { position: relative; }
+.gallery-dots button::before { content: ""; position: absolute; inset: -14px -6px; }
+
+/* 10. Small phones */
+@media (max-width: 380px) {
+  .btn { padding: 12px 18px; }
+  .brand-title { font-size: 1.25rem; }
+  .brand-subtitle { max-width: 120px; }
+  .intro-name { font-size: 1.4rem; letter-spacing: .1em; }
+}
+
+/* 11. Small fix from the .gj-card snippet */
+.gj-card-label { position: relative; z-index: 1; }
+
+.sl-count {
+  display: none;
+  min-width: 56px;
+  text-align: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  .sl-ctl .dot { display: none; }
+  .sl-count { display: block; }
+}

@@ -740,6 +740,8 @@ blockquote cite {
    11. VIDEOS SECTION
 ========================================= */
 
+
+
 .dark {
     background: var(--plum);
     color: #fff;
@@ -809,6 +811,89 @@ blockquote cite {
     place-items: center;
     color: #fff;
     box-shadow: 0 8px 24px #0006;
+}
+
+
+/* =========================================
+   VIDEO HOVER AUTOPLAY PREVIEW
+========================================= */
+
+.video {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.video .thumb {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+/* Original thumbnail */
+
+.video .thumb img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+/* YouTube preview */
+
+.video .video-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.video .video-preview.is-visible {
+  opacity: 1;
+}
+
+/* Play icon */
+
+.video .thumb span {
+  position: absolute;
+  z-index: 3;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Hide play icon during preview */
+
+.video.is-previewing .thumb span {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Card hover */
+
+.video:hover .thumb img {
+  transform: scale(1.04);
+}
+
+.video:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+
+/* Touchscreen devices: retain clickable thumbnails */
+
+@media (hover: none) {
+  .video .thumb img {
+    opacity: 0.95;
+  }
 }
 
 
@@ -1148,15 +1233,34 @@ figcaption small {
     color: #dccaee;
     margin: 14px 0;
 }
+.contact .wrap {
+  max-width: 1100px;
+  margin-inline: auto;
+}
 
 .contact-grid {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 64px;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 1000px;
+  margin: 0 auto 65px;
+  gap: 30px;
+  align-items: stretch;
 }
 
 /* Contact information */
+
+.contact-form-card {
+  width: 100%;
+}
+
+.contact-information {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+}
 
 .reach {
     margin: 24px 0;
@@ -1250,6 +1354,333 @@ textarea:focus {
     gap: 8px;
     align-items: center;
     font-size: .93rem;
+}
+/* =========================================
+   CONTACT SECTION HEADINGS
+========================================= */
+
+.contact-section-heading {
+  text-align: center;
+  margin: 0 auto 25px;
+}
+
+.contact-section-heading > span {
+  display: inline-block;
+  color: var(--pink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 9px;
+}
+
+.contact-section-heading h3 {
+  color: var(--plum);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-family: var(--ff);
+  font-weight: 800;
+}
+
+.contact-section-heading p {
+  color: #718198;
+  font-size: 0.96rem;
+  margin-top: 8px;
+}
+
+.international-heading {
+  margin-top: 28px;
+}
+
+/* =========================================
+   QUICK CONTACT CARDS
+========================================= */
+
+.contact-quick-section {
+  max-width: 1000px;
+  margin: 0 auto 65px;
+}
+
+.contact-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-quick-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 23px 18px;
+  background: #fff;
+  border: 1px solid #e1eaf4;
+  border-radius: 18px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(18, 50, 85, .05);
+  transition: transform .3s ease, box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+.contact-quick-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink);
+  box-shadow: 0 14px 30px rgba(43, 16, 64, .09);
+}
+
+.quick-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #f7eafa;
+  color: var(--pink);
+  border-radius: 14px;
+}
+
+.whatsapp-icon {
+  background: #e9fbf1;
+  color: #0ca66a;
+}
+
+.contact-quick-card > div {
+  min-width: 0;
+}
+
+.contact-quick-card small {
+  display: block;
+  color: #8999ae;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  margin-bottom: 5px;
+}
+
+.contact-quick-card h4 {
+  color: var(--plum);
+  font-size: .95rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.contact-quick-card p {
+  color: #718198;
+  font-size: .78rem;
+  margin-top: 5px;
+}
+
+.quick-arrow {
+  color: var(--pink);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* =========================================
+   HEADQUARTERS AND OFFICE CARD SPACING
+========================================= */
+
+.contact-information > .office-card {
+  width: 100%;
+}
+
+.contact-information .admission-hours {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .contact .wrap {
+    max-width: 100%;
+  }
+
+  .contact-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-quick-card {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .contact-heading {
+    margin-bottom: 35px;
+    padding-inline: 10px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    line-height: 1.2;
+  }
+
+  .contact-heading p {
+    font-size: .95rem;
+    line-height: 1.7;
+  }
+
+  .contact-quick-section {
+    margin-bottom: 45px;
+  }
+
+  .contact-grid {
+    margin-bottom: 45px;
+  }
+
+  .contact-form-card {
+    padding: 25px 19px;
+    border-radius: 19px;
+  }
+
+  .contact-form-card .row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-information {
+    gap: 20px;
+  }
+
+  .office-card {
+    padding: 23px 18px;
+  }
+
+  .office-contact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .officer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-content {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section-heading {
+    padding-inline: 10px;
+  }
+}
+
+
+
+/* =========================================
+   CONTACT GRID - CENTERED LAYOUT
+========================================= */
+
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+}
+
+/* =========================================
+   ADMISSION FORM - WIDE & CENTERED
+========================================= */
+
+.contact-form-card {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 50px 60px;
+
+  background: #ffffff;
+  border: 1px solid #e1eaf4;
+  border-radius: 26px;
+
+  box-shadow: 0 12px 35px rgba(18, 50, 85, 0.07);
+}
+
+/* =========================================
+   OFFICE INFORMATION
+========================================= */
+
+.contact-information {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   FORM INPUT ROWS
+========================================= */
+
+.contact-form-card .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .contact-form-card {
+    max-width: 100%;
+    padding: 40px;
+  }
+
+  .contact-information {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .contact-form-card {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .contact-form-card .row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-information {
+    gap: 18px;
+  }
+}
+
+
+/* Center admission form heading */
+
+.contact-kicker {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.contact-form-card h3 {
+  text-align: center;
+}
+
+.contact-description {
+  text-align: center;
+}
+
+.response-badge {
+  display: flex;
+  width: fit-content;
+  margin: 22px auto 0;
 }
 
 
@@ -1636,20 +2067,34 @@ textarea:focus {
 
 .contact-form-card label {
   display: grid;
-  gap: 8px;
+  gap: 9px;
   color: #14213b;
   font-size: .92rem;
   font-weight: 700;
 }
 
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #14213b;
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
 .required {
-  color: #e33c55;
+  color: #dc3545;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .optional {
   display: inline;
-  color: #8190a5;
+  color: #718096;
+  font-size: .85rem;
   font-weight: 400;
+  margin-left: 3px;
 }
 
 .contact-form-card input,
@@ -2639,6 +3084,7 @@ textarea:focus {
   }
 }
 
+
 /* ==========================================
    GYANJOG - INFINITE ANIMATED GALLERY
 ========================================== */
@@ -2655,7 +3101,6 @@ textarea:focus {
   gap: 18px;
   margin-top: 35px;
 
-  /* Fade the edges */
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -2673,73 +3118,96 @@ textarea:focus {
   );
 }
 
+/* Each row */
+
 .gallery-marquee-row {
   width: 100%;
   overflow: hidden;
+  position: relative;
 }
+
+/* Moving track */
 
 .gallery-marquee-track {
   display: flex;
+  flex: 0 0 auto;
   width: max-content;
-  animation: galleryScrollLeft 45s linear infinite;
+
+  animation: galleryScrollLeft 55s linear infinite;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
+
+/* Second row moves in opposite direction */
 
 .gallery-marquee-row.reverse .gallery-marquee-track {
   animation-name: galleryScrollRight;
-  animation-duration: 40s;
+  animation-duration: 50s;
 }
+
+/* Duplicated groups */
 
 .gallery-marquee-group {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 18px;
   padding-right: 18px;
 }
 
-/* Individual image cards */
+/* Individual cards */
 
 .gallery-marquee-card {
   position: relative;
-  flex: 0 0 225px;
-  width: 225px;
-  height: 135px;
+
+  flex: 0 0 340px;
+  width: 340px;
+  min-width: 340px;
+  height: 210px;
+
   overflow: hidden;
 
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
   padding: 0;
 
   background: #160a29;
   cursor: pointer;
   text-align: left;
 
-  box-shadow: 0 8px 22px rgba(15, 5, 35, .12);
+  box-shadow: 0 8px 22px rgba(15, 5, 35, 0.12);
 
   transition:
-    transform .35s ease,
-    box-shadow .35s ease;
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .gallery-marquee-card img {
+  display: block;
+
   width: 100%;
   height: 100%;
-  display: block;
+
   object-fit: cover;
 
-  transition: transform .6s ease;
+  transition: transform 0.6s ease;
 }
 
 .gallery-marquee-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 15px 30px rgba(15, 5, 35, .25);
+
+  box-shadow: 0 15px 30px rgba(15, 5, 35, 0.25);
 }
 
 .gallery-marquee-card:hover img {
   transform: scale(1.1);
 }
 
-/* Dark image caption */
+/* Image caption */
 
 .gallery-marquee-caption {
   position: absolute;
@@ -2747,104 +3215,99 @@ textarea:focus {
 
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 
   padding: 24px 12px 11px;
 
   background: linear-gradient(
     to top,
-    rgba(13, 5, 27, .96),
-    rgba(13, 5, 27, .5),
+    rgba(13, 5, 27, 0.96),
+    rgba(13, 5, 27, 0.55),
     transparent
   );
 }
 
 .gallery-marquee-caption span {
   width: fit-content;
-  padding: 3px 8px;
+
+  padding: 4px 9px;
 
   border-radius: 5px;
-  background: rgba(0, 150, 220, .9);
+  background: rgba(0, 150, 220, 0.95);
 
   color: #fff;
-  font-size: 10px;
+
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
 }
 
 .gallery-marquee-caption p {
-  /* color: #fff;
+  color: #fff;
+
   font-size: 11px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
 
   display: -webkit-box;
   -webkit-line-clamp: 1;
+  line-clamp: 1;
   -webkit-box-orient: vertical;
-  overflow: hidden; */
 
-  font-weight: 700;
-    line-height: 1.3;
-
-    display: -webkit-box;
-    line-clamp: 1;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  overflow: hidden;
+  margin: 0;
 }
 
-/* Infinite animation */
+/* ==========================================
+   INFINITE ANIMATION
+========================================== */
 
 @keyframes galleryScrollLeft {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes galleryScrollRight {
   from {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 
   to {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Tablet */
+/* ==========================================
+   TABLET
+========================================== */
 
-@media (max-width: 768px) {
-  .gallery-marquee {
-    gap: 14px;
-  }
-
-  .gallery-marquee-group {
-    gap: 13px;
-    padding-right: 13px;
-  }
-
+@media (max-width: 1024px) {
   .gallery-marquee-card {
-    flex-basis: 190px;
-    width: 190px;
-    height: 120px;
+    flex-basis: 270px;
+    width: 270px;
+    min-width: 270px;
+    height: 170px;
   }
 
   .gallery-marquee-track {
-    animation-duration: 40s;
+    animation-duration: 50s;
   }
 
   .gallery-marquee-row.reverse .gallery-marquee-track {
-    animation-duration: 43s;
+    animation-duration: 46s;
   }
 }
 
-/* Mobile */
+/* ==========================================
+   MOBILE
+========================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .gallery-marquee {
     margin-top: 25px;
     gap: 12px;
@@ -2856,31 +3319,79 @@ textarea:focus {
   }
 
   .gallery-marquee-card {
-     position: relative;
-  flex: 0 0 270px;
-  width: 270px;
-  height: 165px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 14px;
-  padding: 0;
-  background: #160a29;
-  cursor: pointer;
-  text-align: left;
-  box-shadow: 0 8px 22px rgba(15, 5, 35, .12);
-  transition: transform .35s ease, box-shadow .35s ease;
+    flex-basis: 220px;
+    width: 220px;
+    min-width: 220px;
+    height: 145px;
+    border-radius: 14px;
   }
 
   .gallery-marquee-caption {
     padding: 20px 9px 8px;
   }
 
+  .gallery-marquee-caption span {
+    font-size: 10px;
+  }
+
   .gallery-marquee-caption p {
     font-size: 10px;
   }
+
+  .gallery-marquee-track {
+    animation-duration: 42s;
+  }
+
+  .gallery-marquee-row.reverse .gallery-marquee-track {
+    animation-duration: 45s;
+  }
 }
 
-/* Accessibility */
+/* ==========================================
+   GALLERY HEADING
+========================================== */
+
+#gallery .section-heading,
+#gallery .heading,
+.gallery-section .heading,
+.gallery-heading {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+#gallery .section-heading h2,
+#gallery .heading h2,
+.gallery-heading h2 {
+  text-align: center;
+}
+
+#gallery .section-heading p,
+#gallery .heading p,
+.gallery-heading p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#gallery .section-heading::after,
+.gallery-heading h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+.gallery-loading {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2b1040;
+  font-size: 15px;
+  font-weight: 600;
+}
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-marquee-track {
@@ -2889,101 +3400,7 @@ textarea:focus {
   }
 }
 
-/* Larger gallery cards */
-.gallery-marquee .gallery-marquee-card {
-  flex: 0 0 340px !important;
-  width: 340px !important;
-  height: 210px !important;
-  min-width: 340px;
-  border-radius: 16px;
-}
 
-/* Make image fill the card */
-.gallery-marquee .gallery-marquee-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .gallery-marquee .gallery-marquee-card {
-    flex-basis: 270px !important;
-    width: 270px !important;
-    min-width: 270px;
-    height: 170px !important;
-  }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .gallery-marquee .gallery-marquee-card {
-    flex-basis: 220px !important;
-    width: 220px !important;
-    min-width: 220px;
-    height: 145px !important;
-  }
-}
-/* Center Gallery Heading */
-#gallery .section-heading {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-#gallery .section-heading h2 {
-  text-align: center;
-}
-
-#gallery .section-heading p {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-#gallery .section-heading::after {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Gallery heading alignment */
-.gallery-heading {
-  text-align: center;
-}
-
-.gallery-heading h2,
-.gallery-heading p {
-  text-align: center !important;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.gallery-heading h2::after {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* =========================================
-   CENTER LIFE AT GYANJOG HEADING
-========================================= */
-
-#gallery .heading,
-.gallery-section .heading {
-  max-width: 780px;
-  margin: 0 auto 44px;
-  text-align: center;
-}
-
-#gallery .heading h2,
-.gallery-section .heading h2 {
-  text-align: center;
-}
-
-#gallery .heading p,
-.gallery-section .heading p {
-  text-align: center;
-  margin: 14px auto 0;
-}
 
 /* =========================================
    FACULTY SECTION - LARGER PROFILE CARDS
@@ -3680,7 +4097,7 @@ textarea:focus {
 ========================================= */
 
 .govt-course-details-page {
-    padding-top: 100px;
+    /* padding-top: 10px; */
     background: #fff;
     color: var(--text);
 }
@@ -3688,12 +4105,14 @@ textarea:focus {
 .govt-details-container {
     width: min(1100px, calc(100% - 40px));
     margin: 0 auto;
+    margin-top: 0;
 }
 
 /* Hero */
 
 .govt-details-hero {
-    padding: 45px 0 65px;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
     background: linear-gradient(
         135deg,
         var(--tint),
@@ -4267,6 +4686,35 @@ textarea:focus {
         padding: 38px 20px;
     }
 }
+/* Government Courses Page - Navbar Spacing */
+#govt-courses.section {
+  padding-top: 25px !important;
+  margin-top: 0 !important;
+}
+
+/* =========================================
+   REMOVE SPACE BELOW NAVBAR
+========================================= */
+
+.govt-course-details-page {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.govt-details-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.govt-details-hero > .govt-details-container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.govt-hero-top {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
 
 
 /* Professional spacing for course hero top section */
@@ -4284,18 +4732,20 @@ textarea:focus {
     align-items: flex-start;
     gap: 22px;
     margin-bottom: 38px;
+     margin-top: 0 !important;
+  padding-top: 0 !important;
 }
 
 .govt-hero-top .govt-back-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    /* gap: 8px; */
     margin: 0;
     color: var(--plum);
     font-size: 0.95rem;
     font-weight: 700;
     text-decoration: none;
-    padding-top: 40px;
+    /* padding-top: 40px; */
 }
 
 .govt-hero-top .govt-back-link:hover {
@@ -4389,6 +4839,18 @@ textarea:focus {
     }
 }
 
+.govt-course-card {
+  cursor: pointer;
+}
+
+.govt-course-card:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 4px;
+}
+
+.govt-course-card .course-details-link {
+  cursor: pointer;
+}
 
 /* =========================================
    PROFESSIONAL COURSE DETAILS

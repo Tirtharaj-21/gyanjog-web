@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { useSpy } from "./motion/Motion";
 import { nav, img } from "../data/constants";
 
 function Header() {
@@ -9,14 +8,17 @@ function Header() {
   const [solid, setSolid] = useState(false);
 
   const { pathname } = useLocation();
+
   const isHome = pathname === "/";
-  const active = useSpy(isHome ? nav.map((n) => n[1]) : []);
 
   useEffect(() => {
     const handleScroll = () => setSolid(window.scrollY > 10);
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -31,20 +33,53 @@ function Header() {
     };
 
     window.addEventListener("keydown", handleKey);
+
     return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
-  const isActive = (id) =>
-    id === "courses"
-      ? pathname.startsWith("/courses") || active === id
-      : active === id;
+  // Navbar ID to page URL mapping
+  const pageRoutes = {
+    home: "/",
+    about: "/about-gyanjog",
+    recognition: "/recognition",
+    courses: "/courses",
+    videos: "/videos",
+    branches: "/branches",
+    team: "/team",
+    gallery: "/gallery",
+    contact: "/contact",
+  };
+
+  const isActive = (id) => {
+    const route = pageRoutes[id];
+
+    if (id === "home") {
+      return pathname === "/";
+    }
+
+    if (id === "courses") {
+      return pathname.startsWith("/courses");
+    }
+
+    if (id === "about") {
+      return pathname === "/about-gyanjog";
+    }
+
+    if (id === "branches") {
+      return pathname === "/branches" || pathname.startsWith("/branches/");
+    }
+
+    return pathname === route;
+  };
 
   return (
     <header className={`header${solid || !isHome ? " solid" : ""}`}>
       {/* Announcement Bar */}
       <div className="institute-strip">
         <span className="institute-label">NSDC Affiliated Organization</span>
+
         <span className="institute-dot" aria-hidden="true" />
+
         <span className="institute-text">
           Authorized Training Partner of National Skill Development Corporation,
           Govt. of India
@@ -56,18 +91,12 @@ function Header() {
         <div className="wrap navbar-container">
           <Link
             className="navbar-brand"
-            to="/#home"
+            to="/"
             onClick={() => setOpen(false)}
             aria-label="Gyanjog Home"
           >
             <img src={img("logo.png")} alt="Gyanjog Institute Logo" />
 
-            {/* <div className="navbar-brand-text">
-              <span className="brand-title">Gyanjog</span>
-              <span className="brand-subtitle">
-                Institute of Psychology &amp; Spiritual Development
-              </span>
-            </div> */}
             <div className="navbar-brand-text">
               <span className="brand-title">
                 <span className="gold-letter">G</span>yan
@@ -97,7 +126,7 @@ function Header() {
                 key={id}
                 className={isActive(id) ? "active" : undefined}
                 aria-current={isActive(id) ? "page" : undefined}
-                to={id === "courses" ? "/courses" : `/#${id}`}
+                to={pageRoutes[id]}
                 onClick={() => setOpen(false)}
               >
                 {label}
@@ -106,7 +135,7 @@ function Header() {
 
             <Link
               className="btn nav-enquiry"
-              to="/#contact"
+              to="/contact"
               onClick={() => setOpen(false)}
             >
               Enquire Now

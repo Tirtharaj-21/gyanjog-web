@@ -3,6 +3,7 @@ import { Reveal } from "./motion/Motion";
 import { faculty } from "../data/siteData";
 import { img } from "../data/constants";
 import Heading from "./Heading";
+import { Link } from "react-router-dom";
 
 function Team() {
   const filters = [
@@ -46,9 +47,9 @@ function Team() {
               <li>Clinical hypnotherapy</li>
               <li>NLP master practitioner</li>
             </ul>
-            <a className="btn btn-pink" href="#contact">
+            <Link className="btn btn-pink" to="/contact">
               Enquire about the Director's masterclass
-            </a>
+            </Link>
           </div>
         </div>
         <div className="filters" role="group" aria-label="Filter team">

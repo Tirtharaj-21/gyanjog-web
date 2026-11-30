@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { Reveal } from "./motion/Motion";
 import { govtCourses } from "../data/siteData";
@@ -12,6 +12,11 @@ function createSlug(title) {
     .replace(/^-|-$/g, "");
 }
 function Govt() {
+  const navigate = useNavigate();
+
+  const handleCardClick = (courseTitle) => {
+    navigate(`/courses/government/${createSlug(courseTitle)}`);
+  };
   return (
     <section className="section" id="govt-courses">
       <div className="wrap">
@@ -22,30 +27,38 @@ function Govt() {
         <div className="govt-grid">
           {govtCourses.map((c, i) => (
             <Reveal as="article" key={c.title} delay={(i % 2) * 100} data-glow>
-              <span className="pill">{c.tag}</span>
-              <h3>{c.title}</h3>
-              <p className="sub">{c.sub}</p>
-              <p>{c.desc}</p>
-              <ul>
-                {c.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <div className="foot">
-                <small>{c.meta}</small>
-                <div className="course-actions">
-                  <Link
+              <Link
+                to={`/courses/government/${createSlug(c.title)}`}
+                className="govt-card-link"
+              >
+                <span className="pill">{c.tag}</span>
+                <h3>{c.title}</h3>
+                <p className="sub">{c.sub}</p>
+                <p>{c.desc}</p>
+                <ul>
+                  {c.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <div className="foot">
+                  <small>{c.meta}</small>
+                  <div className="course-actions">
+                    {/* <Link
                     to={`/courses/government/${createSlug(c.title)}`}
                     className="course-details-link"
                   >
                     View Details <ArrowUpRight size={14} />
-                  </Link>
+                  </Link> */}
+                    <span className="course-details-link">
+                      View Details <ArrowUpRight size={14} />
+                    </span>
 
-                  {/* <a href="#contact">
+                    {/* <a href="#contact">
                     Enquire <ArrowUpRight size={14} />
                   </a> */}
+                  </div>
                 </div>
-              </div>
+              </Link>
             </Reveal>
           ))}
         </div>

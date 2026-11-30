@@ -5,22 +5,88 @@ import Heading from "./Heading";
 
 function Gallery() {
   const [a, setA] = useState(null);
+  const [imagesReady, setImagesReady] = useState(false);
+
+  // Preload all gallery images
+  useEffect(() => {
+    let cancelled = false;
+
+    const preloadImage = (src) => {
+      return new Promise((resolve) => {
+        const image = new Image();
+        let finished = false;
+
+        const finish = (success) => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeout);
+          resolve(success);
+        };
+
+        const timeout = setTimeout(() => {
+          console.warn("Image loading timeout:", src);
+          finish(image.naturalWidth > 0);
+        }, 8000);
+
+        image.onload = async () => {
+          try {
+            await image.decode();
+          } catch {
+            // Continue if the browser cannot decode separately
+          }
+
+          finish(image.naturalWidth > 0);
+        };
+
+        image.onerror = () => {
+          console.error("Failed to load image:", src);
+          finish(false);
+        };
+
+        image.src = src;
+
+        if (image.complete) {
+          finish(image.naturalWidth > 0);
+        }
+      });
+    };
+
+    const loadImages = async () => {
+      await Promise.all(
+        gallery.map((item) => preloadImage(`/images/seminar/${item.image}`)),
+      );
+
+      if (!cancelled) {
+        setImagesReady(true);
+      }
+    };
+
+    loadImages();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const handleEscape = (e) => {
-      if (e.key === "Escape") setA(null);
+      if (e.key === "Escape") {
+        setA(null);
+      }
     };
 
     window.addEventListener("keydown", handleEscape);
 
-    return () => window.removeEventListener("keydown", handleEscape);
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   // Divide images into two rows
   const firstRow = gallery.filter((_, i) => i % 2 === 0);
   const secondRow = gallery.filter((_, i) => i % 2 !== 0);
 
-  // Render gallery row
+  // Render an infinite marquee row
   const renderRow = (items, reverse = false) => {
     return (
       <div className={`gallery-marquee-row ${reverse ? "reverse" : ""}`}>
@@ -36,20 +102,24 @@ function Gallery() {
                   type="button"
                   className="gallery-marquee-card"
                   key={`${group}-${item.image}`}
-                  onClick={() =>
-                    setA(
-                      gallery.findIndex(
-                        (galleryItem) => galleryItem.image === item.image,
-                      ),
-                    )
-                  }
+                  onClick={() => {
+                    if (group === 0) {
+                      setA(
+                        gallery.findIndex(
+                          (galleryItem) => galleryItem.image === item.image,
+                        ),
+                      );
+                    }
+                  }}
                   tabIndex={group === 1 ? -1 : 0}
                   aria-label={`Open photo: ${item.title}`}
                 >
                   <img
                     src={`/images/seminar/${item.image}`}
                     alt={group === 1 ? "" : item.title}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
+                    draggable="false"
                   />
 
                   <div className="gallery-marquee-caption">
@@ -75,11 +145,14 @@ function Gallery() {
       </div>
 
       <div className="gallery-marquee">
-        {/* First row: Right to Left */}
-        {renderRow(firstRow)}
-
-        {/* Second row: Left to Right */}
-        {renderRow(secondRow, true)}
+        {imagesReady ? (
+          <>
+            {renderRow(firstRow)}
+            {renderRow(secondRow, true)}
+          </>
+        ) : (
+          <div className="gallery-loading">Loading gallery...</div>
+        )}
       </div>
 
       {/* Lightbox */}

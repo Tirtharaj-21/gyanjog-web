@@ -79,6 +79,9 @@ export function Highlights() {
               <ChevronLeft size={18} />
             </button>
 
+            <span className="sl-count" aria-live="polite">
+              {i + 1} / {n}
+            </span>
             {gallery.map((item, k) => (
               <button
                 key={item.image}
