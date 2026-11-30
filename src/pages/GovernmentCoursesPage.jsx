@@ -14,7 +14,6 @@ export default function GovernmentCoursesPage() {
       />
 
       <Govt />
-      <Contact />
     </main>
   );
 }

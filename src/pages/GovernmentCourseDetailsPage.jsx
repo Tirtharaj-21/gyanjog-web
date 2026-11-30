@@ -43,8 +43,6 @@ function GovernmentCourseDetailsPage() {
             </Link>
           </div>
         </div>
-
-        <Contact />
       </main>
     );
   }
@@ -348,8 +346,6 @@ function GovernmentCourseDetailsPage() {
           </Link>
         </div>
       </div>
-
-      <Contact />
     </main>
   );
 }

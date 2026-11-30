@@ -5509,8 +5509,8 @@ textarea:focus {
 .branch-details-hero {
   position: relative;
   overflow: hidden;
-  padding: 55px 0 65px;
-
+  padding-top: 28px;
+  padding-bottom: 65px;
   background: linear-gradient(
     120deg,
     var(--brand-purple-dark),
@@ -5519,6 +5519,11 @@ textarea:focus {
   );
 
   color: var(--brand-white);
+}
+
+/* Keep the hero content properly aligned */
+.branch-details-hero .branch-details-container {
+  padding-top: 0;
 }
 
 .branch-details-hero::after {
@@ -5543,7 +5548,7 @@ textarea:focus {
   font-size: 14px;
   font-weight: 500;
 
-  margin-bottom: 35px;
+  margin-bottom: 38px;
   transition: color 0.3s ease;
 }
 
@@ -5604,6 +5609,16 @@ textarea:focus {
   font-weight: 600;
 }
 
+@media (max-width: 768px) {
+  .branch-details-hero {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .branch-back-link {
+    margin-bottom: 28px;
+  }
+}
 /* =========================================
    BRANCH DETAILS SECTION
 ========================================= */
