@@ -637,8 +637,14 @@ blockquote cite {
 
 .govt-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
+     grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+  
+}
+
+.govt-grid > article {
+  height: 100%;
 }
 
 .govt-grid article {
@@ -667,7 +673,12 @@ blockquote cite {
     padding: 3px 12px;
     border-radius: 999px;
 }
-
+/* Course badge */
+.govt-card-link .pill {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 16px;
+}
 .sub {
     color: var(--pink-d);
     font-weight: 600;
@@ -691,6 +702,18 @@ blockquote cite {
     color: var(--pink);
 }
 
+.govt-card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 350px;
+  padding: 30px 32px;
+  gap: 0;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
 /* Government card footer */
 
 .foot {
@@ -735,6 +758,84 @@ blockquote cite {
     margin-top: 3px;
 }
 
+/* Course title */
+.govt-card-link h3 {
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+/* Subtitle */
+.govt-card-link .sub {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+/* Description */
+.govt-card-link > p:not(.sub) {
+  margin: 0 0 16px;
+  line-height: 1.7;
+}
+
+/* Course modules */
+.govt-card-link ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.govt-card-link ul li {
+  line-height: 1.5;
+}
+
+/* Card footer */
+.govt-card-link .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #e8e1eb;
+}
+
+/* View details */
+.govt-card-link .course-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .govt-grid {
+    gap: 20px;
+  }
+
+  .govt-card-link {
+    padding: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .govt-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .govt-card-link {
+    min-height: auto;
+    padding: 24px 20px;
+  }
+
+  .govt-card-link .foot {
+    flex-wrap: wrap;
+  }
+}
 
 /* =========================================
    11. VIDEOS SECTION
@@ -4129,6 +4230,7 @@ textarea:focus {
     align-items: center;
     gap: 8px;
     margin-bottom: 38px;
+    padding-top: 42px;
     color: var(--plum);
     font-weight: 700;
     text-decoration: none;

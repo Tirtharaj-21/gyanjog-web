@@ -23,7 +23,7 @@
   text-decoration: none;
 }
 .gj-back:hover {
-  text-decoration: underline;
+  color: var(--pink);
 }
 
 .gj-eyebrow {
