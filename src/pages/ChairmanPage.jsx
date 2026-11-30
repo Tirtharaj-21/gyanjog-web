@@ -62,8 +62,8 @@ export default function ChairmanPage() {
         image="/assets/mic.jpg"
       />
       <div className="ch-wrap">
-        <Link to="/" className="ch-back">
-          <ArrowLeft size={18} /> Back to Home
+        <Link to="/about-gyanjog" className="ch-back">
+          <ArrowLeft size={18} /> Back to About
         </Link>
 
         {/* ---------- Intro ---------- */}

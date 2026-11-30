@@ -243,7 +243,7 @@ export default function GyanjogPage() {
 
         {/* ---------- Call to action ---------- */}
         <section className="gj-cta">
-          <Link className="btn btn-pink" to="/#contact">
+          <Link className="btn btn-pink" to="/contact">
             Enquire now <ArrowRight size={18} />
           </Link>
           <Link className="gj-link" to="/chairman">
