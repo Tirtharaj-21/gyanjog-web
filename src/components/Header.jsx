@@ -74,42 +74,36 @@ function Header() {
 
   return (
     <header className={`header${solid || !isHome ? " solid" : ""}`}>
-      {/* Announcement Bar */}
-      <div className="institute-strip">
-        <span className="institute-label">NSDC Affiliated Organization</span>
+      {/* White brand strip */}
+      <div className="brand-bar">
+        <div className="wrap brand-bar-inner">
+          <div className="brand-logos">
+            <img src={img("nsdc_logo.webp")} alt="NSDC" />
+            <Link
+              to="/"
+              aria-label="Gyanjog Home"
+              onClick={() => setOpen(false)}
+            >
+              <img src={img("logo.webp")} alt="Gyanjog Institute Logo" />
+            </Link>
+          </div>
 
-        <span className="institute-dot" aria-hidden="true" />
-
-        <span className="institute-text">
-          Authorized Training Partner of National Skill Development Corporation,
-          Govt. of India
-        </span>
+          <div className="brand-text">
+            <p className="institute-name">
+              Gyanjog Institute of Psychology and Spiritual Development
+            </p>
+            <p className="institute-tagline">
+              Established under The Act 1882, From The Govt. Of West Bengal,
+              Training Partner Of National Skill Development Corporation, Govt.
+              Of India
+            </p>
+          </div>
+        </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* Blue navbar */}
       <div className="main-navbar">
         <div className="wrap navbar-container">
-          <Link
-            className="navbar-brand"
-            to="/"
-            onClick={() => setOpen(false)}
-            aria-label="Gyanjog Home"
-          >
-            <img src={img("logo.png")} alt="Gyanjog Institute Logo" />
-
-            <div className="navbar-brand-text">
-              <span className="brand-title">
-                <span className="gold-letter">G</span>yan
-                <span className="gold-letter">j</span>o
-                <span className="gold-letter">g</span>
-              </span>
-
-              <span className="brand-subtitle">
-                Institute of Psychology &amp; Spiritual Development
-              </span>
-            </div>
-          </Link>
-
           <button
             className="burger"
             onClick={() => setOpen((prev) => !prev)}

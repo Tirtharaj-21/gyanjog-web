@@ -11,7 +11,7 @@ function Recognition() {
         <div className="recognition-card">
           <div className="recognition-image">
             <img
-              src="/images/gyanjog-certificate.jpg"
+              src="/images/gyanjog-certificate.webp"
               alt="Gyanjog Institute Certificate"
             />
           </div>

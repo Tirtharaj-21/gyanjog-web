@@ -23,7 +23,7 @@ export default function IntroAnimation() {
       <div className="intro-content">
         <img
           className="intro-logo"
-          src="/assets/logo.png"
+          src="/assets/logo.webp"
           alt="Gyanjog Group"
         />
         <p className="intro-name">GYANJOG</p>

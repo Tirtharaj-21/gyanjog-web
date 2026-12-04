@@ -148,7 +148,7 @@ export const branches = [
       "Bagnan, OT Road, Near Axis Bank (Landmark), Howrah, West Bengal, PIN - 711303",
     phones: ["8918856448"],
     branchCode: "GYAN/WB/558",
-    image: "/branches/bagnan.jpg",
+    image: "/branches/bagnan.webp",
   },
   {
     slug: "dum-dum",
@@ -158,7 +158,7 @@ export const branches = [
       "1st Floor, Fl No. 2A, 1A Roypara Bye Lane, Near Shib Kali Mandir, Kolkata, West Bengal, PIN - 700050",
     phones: ["9635320370"],
     branchCode: "GYAN/WB/556",
-    image: "/branches/dum-dum.jpg",
+    image: "/branches/dum-dum.webp",
   },
   {
     slug: "ranaghat",
@@ -169,7 +169,7 @@ export const branches = [
       "Ranaghat Dey Chowdhury Para, Ranaghat, Nadia, West Bengal, PIN - 741201",
     phones: ["9732759153"],
     branchCode: "GYAN/WB/557",
-    image: "/branches/ranaghat.jpg",
+    image: "/branches/ranaghat.webp",
   },
   {
     slug: "canning",
@@ -179,7 +179,7 @@ export const branches = [
       "Jaydebpally, Dighirpar, Canning Town, South 24 Pgns, West Bengal, PIN - 743329",
     phones: ["7551800347"],
     branchCode: "GYAN/WB/558",
-    image: "/branches/canning.jpg",
+    image: "/branches/canning.webp",
   },
   {
     slug: "shyambazar",
@@ -189,7 +189,7 @@ export const branches = [
       "Block - C, Flat No. 5, 2, Ananda Chatterjee Lane, Near Manindra Chandra College, Baghbazar, West Bengal, PIN - 700003",
     phones: ["8582830778"],
     branchCode: "GYAN/WB/559",
-    image: "/branches/shyambazar.jpg",
+    image: "/branches/shyambazar.webp",
   },
   {
     slug: "kalyani",
@@ -198,7 +198,7 @@ export const branches = [
     address: "A8/375 Kalyani, Nadia, West Bengal, PIN - 741235",
     phones: ["9874033303"],
     branchCode: "GYAN/WB/560",
-    image: "/branches/kalyani.jpg",
+    image: "/branches/kalyani.webp",
   },
   {
     slug: "burdwan",
@@ -208,7 +208,7 @@ export const branches = [
       "Narkel Bagan, Hrikesh Chatterjee Lane, Barddhaman, West Bengal, PIN - 713104",
     phones: ["9153056582"],
     branchCode: "GYAN/WB/562",
-    image: "/branches/burdwan.jpg",
+    image: "/branches/burdwan.webp",
   },
   {
     slug: "garia",
@@ -218,7 +218,7 @@ export const branches = [
       "Garia, Pratapgarh, Purbapara, Laskarpur, Kolkata, West Bengal, PIN - 700153",
     phones: ["7980145973"],
     branchCode: "GYAN/WB/563",
-    image: "/branches/garia.jpg",
+    image: "/branches/garia.webp",
   },
   {
     slug: "raiganj",
@@ -227,7 +227,7 @@ export const branches = [
     address: "Sudarshanpur, Raiganj, Uttar Dinajpur, West Bengal, PIN - 733134",
     phones: ["9800535529"],
     branchCode: "GYAN/WB/564",
-    image: "/branches/raiganj.jpg",
+    image: "/branches/raiganj.webp",
   },
   {
     slug: "chakdaha",
@@ -236,7 +236,7 @@ export const branches = [
     address: "Chowgacha, P.S - Chakdaha, West Bengal, PIN - 741222",
     phones: ["9091007708"],
     branchCode: "GYAN/WB/565",
-    image: "/branches/chakdaha.jpg",
+    image: "/branches/chakdaha.webp",
   },
   {
     slug: "baguiati",
@@ -246,7 +246,7 @@ export const branches = [
       "Baguiati, EB 4/4, Deshbandhu Nagar, Block B, Kolkata, West Bengal, PIN - 700059",
     phones: ["9432070680"],
     branchCode: "GYAN/WB/566",
-    image: "/branches/baguiati.jpg",
+    image: "/branches/baguiati.webp",
   },
   {
     slug: "sonarpur",
@@ -256,7 +256,7 @@ export const branches = [
       "Swasti, Nowapara Sonarpur Baishali Road, Kolkata, West Bengal, PIN - 700150 (Nearest Landmark: Nabajagaran Sangha)",
     phones: ["9432190256"],
     branchCode: "GYAN/WB/568",
-    image: "/branches/sonarpur.jpg",
+    image: "/branches/sonarpur.webp",
   },
   {
     slug: "barasat",
@@ -266,7 +266,7 @@ export const branches = [
       "Nabapally Housing Complex, Phase 2, Flat no - G/H, Nabapally, Colony More, Barasat, 24 Pgs (N), West Bengal, PIN - 700126",
     phones: ["9932858161", "9051741711"],
     branchCode: "GYAN/WB/567",
-    image: "/branches/barasat.jpg",
+    image: "/branches/barasat.webp",
   },
   {
     slug: "santipur",
@@ -305,7 +305,7 @@ export const branches = [
     address: "7 Solok Pally, Haltu, Kolkata, West Bengal, PIN - 700078",
     phones: ["7605876876"],
     branchCode: "GYAN/WB/571",
-    image: "/branches/jadavpur.jpg",
+    image: "/branches/jadavpur.webp",
   },
   {
     slug: "central-avenue",
@@ -315,7 +315,7 @@ export const branches = [
       "251 Rabindra Sarani (Near Jorasanko Thakurbari), Kolkata, West Bengal, PIN - 700007",
     phones: ["9830843429"],
     branchCode: "GYAN/WB/574",
-    image: "/branches/central-avenue.jpg",
+    image: "/branches/central-avenue.webp",
   },
   {
     slug: "durgapur",
@@ -325,7 +325,7 @@ export const branches = [
       "5/7 SEPCO Township, B-Zone, Durgapur, Paschim Bardhaman, West Bengal, PIN - 713205",
     phones: ["9749471973"],
     branchCode: "GYAN/WB/575",
-    image: "/branches/durgapur.jpg",
+    image: "/branches/durgapur.webp",
   },
   {
     slug: "sinthee",
@@ -334,7 +334,7 @@ export const branches = [
     address: "15/2 Centre Sinthee Road, Kolkata, West Bengal, PIN - 700050",
     phones: ["9830010227"],
     branchCode: "GYAN/WB/576",
-    image: "/branches/sinthee.jpg",
+    image: "/branches/sinthee.webp",
   },
   {
     slug: "berhampore",
@@ -344,7 +344,7 @@ export const branches = [
       "15/A/1 Babul Bona Road, PO & PS - Berhampore, District - Murshidabad, West Bengal, PIN - 742101",
     phones: ["8250508905"],
     branchCode: "GYAN/WB/577",
-    image: "/branches/berhampore.jpg",
+    image: "/branches/berhampore.webp",
   },
   {
     slug: "madhyamgram",
@@ -354,7 +354,7 @@ export const branches = [
       "Hormaz Villa, Plot No - 6, Basunagar, Madhyamgram, West Bengal, PIN - 700129",
     phones: ["7003478525"],
     branchCode: "GYAN/WB/578",
-    image: "/branches/madhyamgram.jpg",
+    image: "/branches/madhyamgram.webp",
   },
   {
     slug: "santiniketan",
@@ -363,7 +363,7 @@ export const branches = [
     address: "Ratanpally, Santiniketan, Bolpur, Birbhum, West Bengal",
     phones: ["8972725995"],
     branchCode: "GYAN/WB/579",
-    image: "/branches/santiniketan.jpg",
+    image: "/branches/santiniketan.webp",
   },
   {
     slug: "bongaon",
@@ -372,7 +372,7 @@ export const branches = [
     address: "Bongaon, Baduria, North 24 Parganas, West Bengal",
     phones: ["8597226566"],
     branchCode: "GYAN/WB/580",
-    image: "/branches/bongaon.jpg",
+    image: "/branches/bongaon.webp",
   },
 ];
 
@@ -403,115 +403,115 @@ export const faculty = [
 
 // export const gallery = [
 //   [
-//     "audience.jpg",
+//     "audience.webp",
 //     "School assembly",
 //     "Students at an interactive school assembly",
 //   ],
-//   ["lecture.jpg", "Keynote", "Chairman addressing a packed auditorium"],
-//   ["prize.jpg", "State honour", "Shikshar Gourab Samman felicitation"],
-//   ["classroom.jpg", "Classroom", "A school workshop with raised hands"],
-//   ["panel.jpg", "Panel", "R. Bangla Shikshar Gourab panel"],
-//   ["mic.jpg", "Seminar", "Chairman speaking at a seminar"],
+//   ["lecture.webp", "Keynote", "Chairman addressing a packed auditorium"],
+//   ["prize.webp", "State honour", "Shikshar Gourab Samman felicitation"],
+//   ["classroom.webp", "Classroom", "A school workshop with raised hands"],
+//   ["panel.webp", "Panel", "R. Bangla Shikshar Gourab panel"],
+//   ["mic.webp", "Seminar", "Chairman speaking at a seminar"],
 // ];
 
 export const gallery = [
   {
-    image: "seminar-gathering.jpg",
+    image: "seminar-gathering.webp",
     title: "Seminar Gathering",
     note: "Participants gathered together for an educational seminar and interactive programme.",
   },
   {
-    image: "event-attendees.jpg",
+    image: "event-attendees.webp",
     title: "Event Attendees",
     note: "A group of attendees coming together to participate in an educational event.",
   },
   {
-    image: "educational-seminar-audience.jpg",
+    image: "educational-seminar-audience.webp",
     title: "Seminar Audience",
     note: "Students and participants attending an engaging educational seminar.",
   },
   {
-    image: "panel.jpg",
+    image: "panel.webp",
     title: "Panel",
     note: "R. Bangla Shikshar Gourab panel",
   },
   {
-    image: "seminar-hall.jpg",
+    image: "seminar-hall.webp",
     title: "Seminar Hall",
     note: "A view of the audience gathered inside the seminar hall.",
   },
   {
-    image: "certificate-awardees.jpg",
+    image: "certificate-awardees.webp",
     title: "Certificate Recognition",
     note: "Award recipients proudly displaying their certificates of achievement.",
   },
   {
-    image: "faculty-meeting.jpg",
+    image: "faculty-meeting.webp",
     title: "Faculty Gathering",
     note: "Faculty members sharing a moment during an organisational gathering.",
   },
   {
-    image: "guest-felicitation.jpg",
+    image: "guest-felicitation.webp",
     title: "Guest Felicitation",
     note: "A guest being honoured during a special felicitation ceremony.",
   },
   {
-    image: "special-recognition.jpg",
+    image: "special-recognition.webp",
     title: "Special Recognition",
     note: "A memorable moment of appreciation and recognition for a guest.",
   },
   {
-    image: "guest-appreciation.jpg",
+    image: "guest-appreciation.webp",
     title: "Guest Appreciation",
     note: "A guest receiving a token of appreciation during the programme.",
   },
   {
-    image: "event-venue.jpg",
+    image: "event-venue.webp",
     title: "Event Venue",
     note: "The event venue featuring seminar arrangements and promotional displays.",
   },
   {
-    image: "classroom.jpg",
+    image: "classroom.webp",
     title: "Classroom",
     note: "A school workshop with raised hands",
   },
   {
-    image: "prize.jpg",
+    image: "prize.webp",
     title: "State honour",
     note: "Shikshar Gourab Samman felicitation",
   },
   {
-    image: "award-ceremony.jpg",
+    image: "award-ceremony.webp",
     title: "Award Ceremony",
     note: "Participants receiving recognition during an award ceremony.",
   },
   {
-    image: "group-felicitation.jpg",
+    image: "group-felicitation.webp",
     title: "Group Felicitation",
     note: "A group celebrating a special moment of appreciation and recognition.",
   },
   {
-    image: "traditional-welcome.jpg",
+    image: "traditional-welcome.webp",
     title: "Traditional Welcome",
     note: "A traditional gesture of respect and welcome during the event.",
   },
   {
-    image: "speaker-presentation.jpg",
+    image: "speaker-presentation.webp",
     title: "Speaker Presentation",
     note: "A speaker presenting ideas and sharing knowledge at the programme.",
   },
   {
-    image: "stage-address.jpg",
+    image: "stage-address.webp",
     title: "Stage Address",
     note: "An invited speaker addressing participants during an educational event.",
   },
   {
-    image: "training-session-audience.jpg",
+    image: "training-session-audience.webp",
     title: "Training Session",
     note: "Participants attending a focused training and learning session.",
   },
   {
-    image: "group-photograph.jpg",
+    image: "group-photograph.webp",
     title: "Group Photograph",
     note: "A group photograph capturing participants and guests at the event.",
   },

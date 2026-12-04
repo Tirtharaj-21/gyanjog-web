@@ -31,7 +31,7 @@ function Team() {
         <div className="leader">
           <img
             className="petal"
-            src={img("chairman.jpg")}
+            src={img("chairman.webp")}
             alt="Chandan Chakraborty"
           />
           <div>

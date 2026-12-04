@@ -119,7 +119,7 @@ export default function GyanjogPage() {
         title="About Gyanjog Group | Education, Psychology & Training"
         description="Learn about Gyanjog Group, its educational mission, psychology programmes, counselling initiatives and professional skill development activities."
         path="/about-gyanjog"
-        image="/assets/logo.png"
+        image="/assets/logo.webp"
       />
       <div className="gj-wrap">
         <Link to="/" className="gj-back">

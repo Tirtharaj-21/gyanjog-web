@@ -18,7 +18,7 @@ function Footer() {
           {/* Column 1: Institute */}
           <div className="footer-brand">
             <a className="footer-logo" href="#home">
-              <img src={img("logo.png")} alt="Gyanjog Group" />
+              <img src={img("logo.webp")} alt="Gyanjog Group" />
             </a>
 
             <h4>Gyanjog Educational Institute</h4>

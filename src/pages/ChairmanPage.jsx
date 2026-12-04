@@ -59,7 +59,7 @@ export default function ChairmanPage() {
         title="Chandan Chakraborty | Founder & Chairman of Gyanjog"
         description="Learn about Chandan Chakraborty, Gyanjog's Founder and Chairman, his work in clinical psychology, child psychology, counselling and psychological education."
         path="/chairman"
-        image="/assets/mic.jpg"
+        image="/assets/mic.webp"
       />
       <div className="ch-wrap">
         <Link to="/about-gyanjog" className="ch-back">
@@ -71,7 +71,7 @@ export default function ChairmanPage() {
           <Reveal className="ch-photo">
             <div className="ch-photo-frame">
               <img
-                src={img("mic.jpg")}
+                src={img("mic.webp")}
                 alt="Chandan Chakraborty, Founder and Chairman of Gyanjog"
               />
             </div>
@@ -165,19 +165,6 @@ export default function ChairmanPage() {
             ))}
           </div>
         </section>
-
-        {/* ---------- Call to action ----------
-        <section className="ch-cta">
-          <h2>Learn more about the institute he founded</h2>
-          <div className="ch-cta-btns">
-            <Link className="btn btn-pink" to="/about-gyanjog">
-              About Gyanjog
-            </Link>
-            <Link className="btn ch-btn-outline" to="/#contact">
-              Enquire now
-            </Link>
-          </div>
-        </section> */}
       </div>
     </main>
   );
