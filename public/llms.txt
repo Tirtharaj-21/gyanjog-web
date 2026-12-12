@@ -1,0 +1,23 @@
+# Gyanjog Group
+
+Gyanjog Institute of Psychology and Spiritual Development (Gyanjog Group) provides education, psychology, counselling, mind-science and professional training programmes.
+
+## Main sections
+- Home: https://gyanjog-web.vercel.app/
+- About Gyanjog: https://gyanjog-web.vercel.app/about-gyanjog
+- Chairman: https://gyanjog-web.vercel.app/chairman
+- Courses: https://gyanjog-web.vercel.app/courses
+- Government courses: https://gyanjog-web.vercel.app/courses/government
+- Professional courses: https://gyanjog-web.vercel.app/courses/professional
+- Branches: https://gyanjog-web.vercel.app/branches
+- Videos: https://gyanjog-web.vercel.app/videos
+- Team: https://gyanjog-web.vercel.app/team
+- Gallery: https://gyanjog-web.vercel.app/gallery
+- Contact: https://gyanjog-web.vercel.app/contact
+
+## Contact
+- Phone: +91-6289062507
+- Email: admin@gyanjog.org
+- Address: Bagnan, Library More, Howrah, West Bengal, 711303, India
+
+For current programme details, eligibility, fees and availability, consult the relevant course page or contact Gyanjog directly.

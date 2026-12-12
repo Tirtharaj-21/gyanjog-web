@@ -1,0 +1,46 @@
+import { Fraunces, Hind_Siliguri } from "next/font/google";
+import SiteShell from "@/components/layout/SiteShell";
+import JsonLd from "@/components/JsonLd";
+import { siteConfig } from "@/constants/siteConfig";
+import "@/styles/global.css";
+import "@/styles/animations.css";
+import "@/styles/responsive-fix.css";
+import "@/styles/chairman.css";
+import "@/styles/gyanjog.css";
+
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-fraunces", display: "swap" });
+const hindSiliguri = Hind_Siliguri({ subsets: ["latin", "bengali"], weight: ["400", "500", "600", "700"], variable: "--font-hind-siliguri", display: "swap" });
+
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#2b1040" };
+
+export const metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: siteConfig.defaultTitle,
+  description: siteConfig.defaultDescription,
+  applicationName: siteConfig.name,
+  category: "education",
+  icons: { icon: "/assets/logo.webp", shortcut: "/assets/logo.webp", apple: "/assets/logo.webp" },
+  manifest: "/manifest.webmanifest",
+};
+
+const organizationSchema = [
+  {
+    "@context": "https://schema.org", "@type": "EducationalOrganization",
+    name: siteConfig.legalName, alternateName: siteConfig.name, url: siteConfig.url,
+    logo: new URL(siteConfig.logo, siteConfig.url).toString(),
+    description: "An institution focused on education, psychology, counselling, professional training and human development.",
+    telephone: siteConfig.phone, email: siteConfig.email, address: { "@type": "PostalAddress", ...siteConfig.address }, sameAs: siteConfig.sameAs,
+  },
+  { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, publisher: { "@type": "EducationalOrganization", name: siteConfig.legalName } },
+];
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${fraunces.variable} ${hindSiliguri.variable}`}>
+      <body>
+        <JsonLd data={organizationSchema} />
+        <SiteShell>{children}</SiteShell>
+      </body>
+    </html>
+  );
+}
