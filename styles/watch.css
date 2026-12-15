@@ -1,0 +1,78 @@
+/* Direct video pages: /watch/[source]/[id] */
+
+.watch .wrap {
+    max-width: 1000px;
+}
+
+.watch-back,
+.watch-help a,
+.watch-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.watch-back {
+    color: #d9c8ea;
+    font-weight: 600;
+}
+
+.watch-back:hover,
+.watch-help a {
+    color: var(--gold);
+}
+
+.watch-player {
+    aspect-ratio: 16 / 9;
+    margin: 20px 0 24px;
+    border-radius: var(--r);
+    overflow: hidden;
+    background: #000;
+}
+
+.watch-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.watch-unavailable {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.watch-unavailable h2 {
+    font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+.watch-category {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.watch h1 {
+    color: #fff;
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.watch-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 10px;
+    color: #d9c8ea;
+}
+
+.watch-help {
+    margin-top: 18px;
+    color: #cdb8e0;
+}

@@ -32,12 +32,12 @@ The supplied migration environment could not reach `registry.npmjs.org` (DNS `EA
 2. Import the repository in Vercel.
 3. Keep the framework preset as **Next.js**.
 4. Use `npm install` for install and `npm run build` for build.
-5. Add environment variables only if future integrations require them. No environment variables are required by the current source code.
+5. Add the `DB_*` environment variables from `.env.example` (needed only by the `/watch` video pages).
 6. Confirm the production domain in `constants/siteConfig.js` before launch. The supplied source used `https://gyanjog-web.vercel.app` for canonical URLs and metadata.
 
 ## Environment variables
 
-See `.env.example`. The current source does not contain a configured external API base URL, credentials, or secret environment variables. Do not place secrets in `NEXT_PUBLIC_*` variables.
+See `.env.example`. The `DB_*` variables configure the server-side MySQL connection (`lib/db.js`) used by the direct video pages `/watch/video/[id]` and `/watch/youtube/[id]`; the rest of the site needs no environment variables. Do not place secrets in `NEXT_PUBLIC_*` variables.
 
 ## Folder structure
 
