@@ -37,7 +37,9 @@ The supplied migration environment could not reach `registry.npmjs.org` (DNS `EA
 
 ## Environment variables
 
-See `.env.example`. The `DB_*` variables configure the server-side MySQL connection (`lib/db.js`) used by the direct video pages `/watch/video/[id]` and `/watch/youtube/[id]`; the rest of the site needs no environment variables. Do not place secrets in `NEXT_PUBLIC_*` variables.
+See `.env.example`. The `DB_*` variables configure the server-side MySQL connection (`lib/db.js`) used by the direct video pages `/watch/video/[id]` and `/watch/youtube/[id]`; do not place secrets in `NEXT_PUBLIC_*` variables.
+
+`LESSON_VIDEO_BASE_URL` is the HTTPS address of the folder that holds the lesson MP4 files for `/student-videos`, for example `https://<video-host>/web/video`. It cannot be `https://gyanjog.org/web/video`, because `/web/*` redirects to the home page. Lesson pages are pre-rendered, so redeploy after adding or changing it; until it is valid they show "This video is not available yet". The rest of the site needs no environment variables.
 
 ## Folder structure
 
