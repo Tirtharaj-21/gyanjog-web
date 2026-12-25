@@ -9,7 +9,7 @@ import {
   UserRound,
   Building2,
   ArrowLeft,
-  Navigation,
+  LogIn,
   Hash,
 } from "lucide-react";
 
@@ -64,16 +64,12 @@ function BranchDetailsPage() {
     );
   }
 
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    branch.address,
-  )}`;
-
   return (
     <main className="branch-details-page">
       {/* Hero Section */}
       <section className="branch-details-hero">
         <div className="branch-details-container">
-          <Link to="/branches" className="branch-back-link">
+          <Link to="/branches" className="back-link back-link-light branch-back-link">
             <ArrowLeft size={17} />
             All Branches
           </Link>
@@ -171,16 +167,11 @@ function BranchDetailsPage() {
                 </div>
               )}
 
-              {/* Google Maps */}
-              <a
-                href={mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="branch-map-btn"
-              >
-                <Navigation size={18} />
-                Get Directions
-              </a>
+              {/* Branch login */}
+              <Link to="/branch-portal/login" className="branch-map-btn">
+                <LogIn size={18} />
+                Branch Login
+              </Link>
             </div>
           </div>
         </div>

@@ -1,11 +1,11 @@
 .ch-page {
   --ch-primary: #1e2a78;
-  --ch-accent: #d4a017;
+  --ch-accent: #12458f;
   --ch-soft: #f4f6fc;
   --ch-text: #2b2f3a;
   --ch-muted: #5c6475;
-  /* padding: 170px 0 80px; */
-  padding: 60px 0;
+  /* The fixed header's height is already reserved by body padding (animations.css). */
+  padding: var(--page-top) 0 60px;
   background: #fff;
   color: var(--ch-text);
 }
@@ -26,17 +26,9 @@
   box-sizing: border-box;
 }
 
+/* Space under the Back link (.back-link, styled in navigation-hover.css) */
 .ch-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 36px;
-  color: var(--ch-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-.ch-back:hover {
-  text-decoration: underline;
+  margin-bottom: 20px;
 }
 
 /* ---------- Intro ---------- */
@@ -293,9 +285,6 @@
 }
 
 @media (max-width: 560px) {
-  .ch-page {
-    padding-top: 150px;
-  }
   .ch-grid {
     grid-template-columns: 1fr;
   }

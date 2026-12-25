@@ -7,3 +7,6 @@ build/
 .env
 .env.local
 .env.*.local
+.portal-uploads/
+# The admission form master copy has a real signature and stamp: never in git (the repo is public).
+private/enrolment-form/*.pdf

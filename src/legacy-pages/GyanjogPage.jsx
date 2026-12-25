@@ -115,7 +115,7 @@ export default function GyanjogPage() {
   return (
     <main className="gj-page">
 <div className="gj-wrap">
-        <Link to="/" className="gj-back">
+        <Link to="/" className="back-link gj-back">
           <ArrowLeft size={18} /> Back to Home
         </Link>
 

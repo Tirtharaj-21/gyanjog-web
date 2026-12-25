@@ -12,12 +12,15 @@ import {
   Award,
   BriefcaseBusiness,
   ClipboardList,
+  IndianRupee,
 } from "lucide-react";
+import "@/styles/course-cta.css";
 
 import Contact from "../components/Contact";
 import { professionalCourseDetails } from "../data/professionalCourseDetails";
 
-export default function ProfessionalCourseDetailsPage() {
+// live: duration and fee from the course table (app/courses/professional/[slug]/page.js).
+export default function ProfessionalCourseDetailsPage({ live = null }) {
   const { slug } = useParams();
 
   const course = professionalCourseDetails.find((item) => item.slug === slug);
@@ -61,7 +64,7 @@ export default function ProfessionalCourseDetailsPage() {
       <section className="prof-hero">
         <div className="prof-details-container">
           <div className="prof-hero-top">
-            <Link to="/courses/professional" className="prof-back-link">
+            <Link to="/courses/professional" className="back-link">
               <ArrowLeft size={18} />
               Back to Professional Courses
             </Link>
@@ -75,14 +78,28 @@ export default function ProfessionalCourseDetailsPage() {
 
           <p className="prof-overview">{course.overview}</p>
 
-          <div className="prof-meta-grid">
+          <div className={`prof-meta-grid${live ? " prof-meta-grid-4" : ""}`}>
             <div className="prof-meta-card">
               <Clock />
               <div>
                 <small>Duration</small>
-                <strong>{course.duration}</strong>
+                <strong>{live?.duration || course.duration}</strong>
               </div>
             </div>
+
+            {live && (
+              <div className="prof-meta-card">
+                <IndianRupee />
+                <div>
+                  <small>Course Fee</small>
+                  <strong>
+                    {live.feeRows.length
+                      ? live.feeRows.map(([label, value]) => (label === "Course Fee" ? value : `${label}: ${value}`)).join(" · ")
+                      : live.contactMessage}
+                  </strong>
+                </div>
+              </div>
+            )}
 
             <div className="prof-meta-card">
               <BookOpen />

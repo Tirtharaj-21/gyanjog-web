@@ -14,7 +14,8 @@ import {
 import Contact from "../components/Contact";
 import { governmentCourseDetails } from "../data/governmentCourseDetails";
 
-function GovernmentCourseDetailsPage() {
+// live: duration and fee rows from the course table (app/courses/government/[courseSlug]/page.js).
+function GovernmentCourseDetailsPage({ live = null }) {
   const { courseSlug } = useParams();
 
   const course = governmentCourseDetails.find(
@@ -53,7 +54,7 @@ function GovernmentCourseDetailsPage() {
       <section className="govt-details-hero">
         <div className="govt-details-container">
           <div className="govt-hero-top">
-            <Link to="/courses/government" className="govt-back-link">
+            <Link to="/courses/government" className="back-link">
               <ArrowLeft size={18} />
               Back to Government Courses
             </Link>
@@ -77,7 +78,7 @@ function GovernmentCourseDetailsPage() {
               <Clock size={20} />
               <span>
                 <small>Duration</small>
-                <strong>{course.duration}</strong>
+                <strong>{live?.duration || course.duration}</strong>
               </span>
             </div>
 
@@ -258,7 +259,7 @@ function GovernmentCourseDetailsPage() {
         )}
 
         {/* Fee Structure */}
-        {course.feeStructure && Object.keys(course.feeStructure).length > 0 && (
+        {live && (
           <section className="govt-details-section">
             <div className="govt-section-heading">
               <span>06</span>
@@ -275,17 +276,17 @@ function GovernmentCourseDetailsPage() {
               </div>
 
               <div className="govt-fee-list">
-                {Object.entries(course.feeStructure).map(([key, value]) => (
-                  <div key={key} className="govt-fee-row">
-                    <span>
-                      {key
-                        .replace(/([A-Z])/g, " $1")
-                        .replace(/^./, (str) => str.toUpperCase())}
-                    </span>
-
+                {live.feeRows.map(([label, value]) => (
+                  <div key={label} className="govt-fee-row">
+                    <span>{label}</span>
                     <strong>{value}</strong>
                   </div>
                 ))}
+                {live.contactMessage && (
+                  <div className="govt-fee-row">
+                    <span>{live.contactMessage}</span>
+                  </div>
+                )}
               </div>
 
               <a

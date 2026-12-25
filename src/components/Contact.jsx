@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ArrowUpRight,
   Phone,
@@ -12,41 +12,62 @@ import {
 } from "lucide-react";
 
 import { courses, govtCourses } from "../data/siteData";
+import { courseSlug } from "../data/studentCourses";
+import { submitEnquiry } from "@/lib/enquiry-actions";
+import "@/styles/course-cta.css";
+
+const ALL_COURSES = [...courses, ...govtCourses];
+const noSubscription = () => () => {};
+
+// Course title for a ?course=<slug> address, as used by the Course Enquiry buttons.
+const courseFromSlug = (slug) =>
+  ALL_COURSES.find((c) => (c.slug || courseSlug(c.title)) === slug)?.title ?? "";
 
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState("");
+  const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
 
   const [f, setF] = useState({
     name: "",
     email: "",
     phone: "",
-    course: "",
+    course: null,
     message: "",
   });
+
+  // The course chosen with a Course Enquiry button (?course=<slug>). Empty while rendering on
+  // the server; the visitor's own choice in the list always wins.
+  const linkedCourse = useSyncExternalStore(
+    noSubscription,
+    () => courseFromSlug(new URLSearchParams(window.location.search).get("course")),
+    () => "",
+  );
+  const course = f.course ?? linkedCourse;
 
   const up = (e) => {
     setF({ ...f, [e.target.name]: e.target.value });
   };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setError("");
+    setSent("");
 
-    const name = f.name.trim();
-    const email = f.email.trim();
-    const phone = f.phone.trim();
-    const course = f.course.trim();
-    const message = f.message.trim();
+    const website = e.currentTarget.elements.website?.value ?? "";
+    const result = await submitEnquiry({ ...f, course, website }).catch(() => ({
+      error: "Your enquiry could not be sent right now. Please call or WhatsApp us, or try again later.",
+    }));
+    setSending(false);
 
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCourse: ${course}\nMessage: ${message}`,
-    );
-
-    const subject = encodeURIComponent("Gyanjog Admission Enquiry");
-
-    const mailtoLink = `mailto:admin@gyanjog.org?subject=${subject}&body=${body}`;
-
-    setSent(true);
-    window.location.href = mailtoLink;
+    if (result.error) {
+      setError(result.error);
+      return;
+    }
+    setSent(result.course || "our courses");
+    setF({ name: "", email: "", phone: "", course: "", message: "" });
   };
 
   return (
@@ -145,11 +166,26 @@ function Contact() {
               {sent && (
                 <p className="ok" role="status">
                   <Check size={16} />
-                  Your email application should open. Please press Send to
-                  complete your enquiry. If it doesn't open, email
-                  admin@gyanjog.org directly.
+                  Thank you! Your enquiry about {sent} has been received. Our
+                  team will contact you soon.
                 </p>
               )}
+
+              {error && (
+                <p className="enquiry-error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              {/* Left empty by people; catches simple spam bots. */}
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="enquiry-trap"
+              />
 
               <div className="row">
                 <label>
@@ -218,10 +254,10 @@ function Contact() {
                 <label>
                   <span className="field-label">Course of Interest</span>
 
-                  <select name="course" value={f.course} onChange={up}>
+                  <select name="course" value={course} onChange={up}>
                     <option value="">Choose a course</option>
 
-                    {[...courses, ...govtCourses].map((c) => (
+                    {ALL_COURSES.map((c) => (
                       <option key={c.title} value={c.title}>
                         {c.title}
                       </option>
@@ -245,8 +281,8 @@ function Contact() {
                 />
               </label>
 
-              <button className="contact-submit" type="submit">
-                Send Admission Enquiry
+              <button className="contact-submit" type="submit" disabled={sending}>
+                {sending ? "Sending…" : "Send Admission Enquiry"}
                 <ArrowUpRight size={20} />
               </button>
 

@@ -1,0 +1,17 @@
+/* Online enrolment form: /register (form, preview of the filled PDF, edit). */
+.enrol-wrap { max-width: 980px; }
+.enrol-intro { max-width: 70ch; margin-bottom: 18px; }
+.enrol-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.enrol-summary p { margin: 0 0 4px; }
+.enrol-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.enrol-buttons .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; }
+.enrol-edit { border: 2px solid var(--pink); color: var(--pink-d); background: #fff; }
+.enrol-edit:hover { background: var(--pink); color: #fff; }
+.enrol-pages { display: grid; gap: 18px; }
+.enrol-page-canvas { display: block; width: 100%; height: auto; background: #fff; box-shadow: 0 2px 14px rgba(13, 53, 112, .16); border-radius: 4px; }
+.enrol-loading { padding: 24px 0; }
+@media (max-width: 600px) {
+  .enrol-buttons { width: 100%; }
+  .enrol-buttons .btn { flex: 1 1 140px; justify-content: center; }
+  .enrol-pages { gap: 12px; }
+}

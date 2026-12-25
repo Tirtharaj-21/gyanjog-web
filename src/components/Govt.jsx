@@ -3,6 +3,7 @@ import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { Reveal } from "./motion/Motion";
 import { govtCourses } from "../data/siteData";
 import Heading from "./Heading";
+import CourseActions from "./CourseActions";
 
 function createSlug(title) {
   return title
@@ -53,6 +54,8 @@ function Govt() {
                   </div>
                 </div>
               </Link>
+              {/* Outside the card link, so the buttons are not links inside a link. */}
+              <CourseActions slug={createSlug(c.title)} title={c.title} />
             </Reveal>
           ))}
         </div>

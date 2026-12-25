@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { Reveal } from "./motion/Motion";
 import { courses } from "../data/siteData";
 import Heading from "./Heading";
+import CourseActions from "./CourseActions";
 
 const createSlug = (title) =>
   title
@@ -47,6 +48,8 @@ function Courses() {
                   <ArrowUpRight size={15} />
                 </Link>
               </div>
+
+              <CourseActions slug={c.slug || createSlug(c.title)} title={c.title} />
             </Reveal>
           ))}
         </div>

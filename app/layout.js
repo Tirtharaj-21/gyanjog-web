@@ -7,11 +7,12 @@ import "@/styles/animations.css";
 import "@/styles/responsive-fix.css";
 import "@/styles/chairman.css";
 import "@/styles/gyanjog.css";
+import "@/styles/navigation-hover.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-fraunces", display: "swap" });
 const hindSiliguri = Hind_Siliguri({ subsets: ["latin", "bengali"], weight: ["400", "500", "600", "700"], variable: "--font-hind-siliguri", display: "swap" });
 
-export const viewport = { width: "device-width", initialScale: 1, themeColor: "#2b1040" };
+export const viewport = { width: "device-width", initialScale: 1, themeColor: "#12458f" };
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),

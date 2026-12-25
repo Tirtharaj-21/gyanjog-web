@@ -40,7 +40,7 @@ export default async function Page({ params }) {
   return (
     <main className="section dark watch">
       <div className="wrap">
-        <Link href="/videos" className="watch-back">
+        <Link href="/videos" className="back-link back-link-light">
           <ArrowLeft size={17} />
           All videos
         </Link>

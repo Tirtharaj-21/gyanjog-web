@@ -1,10 +1,11 @@
 .gj-page {
-  --gj-primary: #4b1b5f;
-  --gj-accent: #c2287a;
-  --gj-soft: #f7f1fa;
-  --gj-text: #2b2433;
-  --gj-muted: #5f566a;
-  padding: 170px 0 80px;
+  --gj-primary: #12458f;
+  --gj-accent: #12458f;
+  --gj-soft: #eef3fa;
+  --gj-text: #242a33;
+  --gj-muted: #565e6a;
+  /* The fixed header's height is already reserved by body padding (animations.css). */
+  padding: var(--page-top) 0 80px;
   background: #fff;
   color: var(--gj-text);
 }
@@ -13,17 +14,9 @@
   margin: 0 auto;
   padding: 0 20px;
 }
+/* Space under the Back link (.back-link, styled in navigation-hover.css) */
 .gj-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 28px;
-  color: var(--gj-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-.gj-back:hover {
-  color: var(--pink);
+  margin-bottom: 20px;
 }
 
 .gj-eyebrow {
@@ -36,7 +29,7 @@
   text-transform: uppercase;
 }
 .gj-eyebrow-light {
-  color: #f3b6d6;
+  color: #ffffff;
 }
 
 /* ---------- Title ---------- */
@@ -100,11 +93,11 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 26px 22px;
-  border: 1px solid rgba(75, 27, 95, 0.12);
+  border: 1px solid rgba(18, 69, 143, 0.12);
   border-top: 4px solid var(--gj-accent);
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 8px 24px rgba(75, 27, 95, 0.07);
+  box-shadow: 0 8px 24px rgba(18, 69, 143, 0.07);
 }
 .gj-trust-card small {
   color: var(--gj-muted);
@@ -155,15 +148,15 @@
 }
 .gj-focus-card {
   padding: 32px 30px;
-  border: 1px solid rgba(75, 27, 95, 0.1);
+  border: 1px solid rgba(18, 69, 143, 0.1);
   border-radius: 20px;
   background: #fff;
-  box-shadow: 0 8px 24px rgba(75, 27, 95, 0.06);
+  box-shadow: 0 8px 24px rgba(18, 69, 143, 0.06);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .gj-focus-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 34px rgba(75, 27, 95, 0.14);
+  box-shadow: 0 16px 34px rgba(18, 69, 143, 0.14);
 }
 .gj-focus-card h3 {
   margin: 0 0 16px;
@@ -248,7 +241,7 @@
   margin-top: 40px;
   padding: 64px 40px;
   border-radius: 26px;
-  background: linear-gradient(135deg, #3a1250, #5a1f6e 55%, #7a2a80);
+  background: linear-gradient(135deg, #12458f, #12458f 55%, #12458f);
   text-align: center;
 }
 .gj-philosophy p {
@@ -300,9 +293,6 @@
   }
 }
 @media (max-width: 700px) {
-  .gj-page {
-    padding-top: 150px;
-  }
   .gj-focus,
   .gj-mission {
     grid-template-columns: 1fr;

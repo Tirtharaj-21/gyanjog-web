@@ -1,0 +1,193 @@
+/* =========================================
+   NAVIGATION HOVER EFFECTS
+   Navbar items and Back links: one consistent, subtle hover in the Gyanjog blues.
+   Loaded last (app/layout.js), so it overrides the older scattered hover rules.
+   Hover styles apply only on devices that can hover; touch screens get the
+   active-page highlight and tap feedback instead, never a "stuck" hover.
+========================================= */
+
+:root {
+  --nav-hover-dark: #0d3570;   /* hover on the blue navbar */
+  --nav-hover-tint: #e4edf9;   /* hover behind blue text on white or tinted backgrounds */
+  --nav-hover-ring: #c3d5ee;
+  --nav-hover-time: 250ms;
+}
+
+/* ---------- Navbar items ---------- */
+
+header.header .links a:not(.btn) {
+  cursor: pointer;
+  border-radius: 8px;
+  transition:
+    background-color var(--nav-hover-time) ease,
+    color var(--nav-hover-time) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Desktop (above 1180px, where the burger menu takes over): each item becomes a
+   small pill; the gap shrinks by the same amount, so the bar keeps its width. */
+@media (min-width: 1181px) {
+  header.header .links { gap: clamp(2px, 0.35vw, 6px); }
+  header.header .links a:not(.btn) { padding: 7px 12px; }
+}
+
+@media (hover: hover) {
+  header.header .links a:not(.btn):hover {
+    background-color: var(--nav-hover-dark);
+    color: #fff;
+  }
+}
+
+/* Current page: a white pill with blue text, clearly different from hover. */
+header.header .links a:not(.btn).active,
+header.header .links a:not(.btn).active:hover {
+  background-color: #fff;
+  color: var(--plum);
+}
+
+header.header .links a:not(.btn):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Touch feedback on tap (all devices). */
+header.header .links a:not(.btn):not(.active):active {
+  background-color: var(--nav-hover-dark);
+  color: #fff;
+}
+
+/* The burger and its dropdown menu (1180px and below) are styled in one place:
+   "HEADER NAVBAR: BURGER AND MOBILE MENU" at the end of animations.css. */
+
+/* ---------- Back links at the top of a page ----------
+   One shared class, .back-link, for every top "Back" link (course details, About,
+   Chairman, branch details, video and lesson pages). The pill comes from the link's
+   own padding, so hovering changes only the background and the arrow: the link
+   keeps its size and position. The negative left margin lines the arrow up with the
+   heading below, but never more than the room beside the content column (less a
+   4px gap), so on a phone the pill never touches or leaves the screen edge. */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: calc(-1 * min(16px, (100vw - 100%) / 2 - 4px));
+  padding: 10px 16px;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--plum);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.back-link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 2px;
+}
+
+/* White text on the blue branch header and the dark video page */
+.back-link.back-link-light {
+  color: #fff;
+}
+
+.back-link.back-link-light:focus-visible {
+  outline-color: #fff;
+}
+
+@media (hover: hover) {
+  .back-link:hover {
+    background-color: #e8f0fb;
+    color: var(--plum);
+  }
+
+  .back-link.back-link-light:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .back-link:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+/* ---------- Back links lower on the page ----------
+   (the Back link under the course details and on "not found" pages)
+   The highlight is drawn with box-shadow around the link, so nothing moves. */
+
+:is(
+  .govt-bottom-back a,
+  .prof-bottom-back a,
+  .prof-details-container > a
+) {
+  cursor: pointer;
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    background-color var(--nav-hover-time) ease,
+    box-shadow var(--nav-hover-time) ease,
+    color var(--nav-hover-time) ease;
+}
+
+:is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a) svg {
+  transition: transform var(--nav-hover-time) ease;
+}
+
+@media (hover: hover) {
+  :is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a):hover {
+    color: var(--nav-hover-dark);
+    background-color: var(--nav-hover-tint);
+    box-shadow: 0 0 0 8px var(--nav-hover-tint), 0 0 0 9px var(--nav-hover-ring);
+  }
+
+  /* The arrow nudges back a little */
+  :is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a):hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+:is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a):focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 10px;
+}
+
+/* Solid Back buttons (shown on "not found" pages) darken on hover. */
+:is(a.branch-back-btn, a.govt-primary-btn[href="/courses/government"]) {
+  cursor: pointer;
+  transition:
+    background-color var(--nav-hover-time) ease,
+    transform var(--nav-hover-time) ease;
+}
+
+@media (hover: hover) {
+  :is(a.branch-back-btn, a.govt-primary-btn[href="/courses/government"]):hover {
+    background-color: var(--nav-hover-dark);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.header .links a:not(.btn),
+  :is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a,
+      a.branch-back-btn, a.govt-primary-btn[href="/courses/government"]),
+  :is(.govt-bottom-back a, .prof-bottom-back a, .prof-details-container > a) svg,
+  .back-link,
+  .back-link svg {
+    transition: none;
+  }
+
+  /* No arrow movement for people who prefer reduced motion */
+  .back-link:hover svg {
+    transform: none;
+  }
+}

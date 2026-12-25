@@ -2,6 +2,8 @@ import ProfessionalCourseDetailsPage from "@/src/legacy-pages/ProfessionalCourse
 import JsonLd from "@/components/JsonLd";
 import { professionalCourseDetails } from "@/src/data/professionalCourseDetails";
 import { createMetadata, pageSchema } from "@/lib/seo";
+import { connection } from "next/server";
+import { liveCourseInfo } from "@/lib/portal/public-course";
 
 export function generateStaticParams() {
   return professionalCourseDetails.map(({ slug }) => ({ slug }));
@@ -24,6 +26,9 @@ export async function generateMetadata({ params }) {
 export default async function Page({ params }) {
   const { slug } = await params;
   const course = professionalCourseDetails.find((item) => item.slug === slug);
+  // Duration and fee come from the course table on every request (Courses & Fees).
+  await connection();
+  const live = course ? await liveCourseInfo(slug) : null;
   const title = course
     ? `${course.title} | Gyanjog Group`
     : "Course Not Found | Gyanjog Group";
@@ -55,7 +60,7 @@ export default async function Page({ params }) {
               name: "Gyanjog Institute of Psychology and Spiritual Development",
               url: "https://gyanjog-web.vercel.app",
             },
-            timeRequired: course.duration,
+            timeRequired: live?.duration || course.duration,
           },
         ]
       : []),
@@ -63,7 +68,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={schema} />
-      <ProfessionalCourseDetailsPage />
+      <ProfessionalCourseDetailsPage live={live} />
     </>
   );
 }

@@ -56,7 +56,7 @@ export default function ChairmanPage() {
   return (
     <main className="ch-page">
 <div className="ch-wrap">
-        <Link to="/about-gyanjog" className="ch-back">
+        <Link to="/about-gyanjog" className="back-link ch-back">
           <ArrowLeft size={18} /> Back to About
         </Link>
 

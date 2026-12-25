@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { Menu, X } from "lucide-react";
 import { nav, img } from "../data/constants";
@@ -7,6 +7,9 @@ import { nav, img } from "../data/constants";
 function Header() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const headerRef = useRef(null);
+  const navbarRef = useRef(null);
+  const burgerRef = useRef(null);
 
   const { pathname } = useLocation();
 
@@ -24,18 +27,49 @@ function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
+  // Close the menu when the page changes (state reset during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
+  // Close the menu with Escape (focus goes back to the burger) or a click/tap outside it.
   useEffect(() => {
+    if (!open) return undefined;
+
     const handleKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burgerRef.current?.focus();
+    };
+    const handlePointer = (e) => {
+      if (!navbarRef.current?.contains(e.target)) setOpen(false);
     };
 
     window.addEventListener("keydown", handleKey);
+    document.addEventListener("pointerdown", handlePointer);
 
-    return () => window.removeEventListener("keydown", handleKey);
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.removeEventListener("pointerdown", handlePointer);
+    };
+  }, [open]);
+
+  // The header is fixed: keep its real height in --header-h (used for the body's top
+  // padding), so a wrapped institute name never hides the top of the page.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === "undefined") return undefined;
+
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--header-h", `${Math.ceil(header.offsetHeight)}px`);
+    const observer = new ResizeObserver(update);
+
+    update();
+    observer.observe(header);
+
+    return () => observer.disconnect();
   }, []);
 
   // Navbar ID to page URL mapping
@@ -74,7 +108,7 @@ function Header() {
   };
 
   return (
-    <header className={`header${solid || !isHome ? " solid" : ""}`}>
+    <header ref={headerRef} className={`header${solid || !isHome ? " solid" : ""}`}>
       {/* White brand strip */}
       <div className="brand-bar">
         <div className="wrap brand-bar-inner">
@@ -82,7 +116,7 @@ function Header() {
           <Image width={673} height={536} sizes="(max-width: 768px) 100vw, 1200px" priority
             className="brand-logo logo-skill"
             src={img("skill-india-logo.webp")}
-            alt="Skill India"
+            alt="Skill India - Kaushal Bharat, Kushal Bharat"
           />
 
           {/* Center: NSDC */}
@@ -119,9 +153,11 @@ function Header() {
       {/* </div> */}
 
       {/* Blue navbar */}
-      <div className="main-navbar">
+      <div className="main-navbar" ref={navbarRef}>
         <div className="wrap navbar-container">
           <button
+            ref={burgerRef}
+            type="button"
             className="burger"
             onClick={() => setOpen((prev) => !prev)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}

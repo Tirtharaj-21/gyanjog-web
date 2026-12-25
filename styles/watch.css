@@ -4,7 +4,6 @@
     max-width: 1000px;
 }
 
-.watch-back,
 .watch-help a,
 .watch-meta span {
     display: inline-flex;
@@ -12,12 +11,6 @@
     gap: 6px;
 }
 
-.watch-back {
-    color: #d9c8ea;
-    font-weight: 600;
-}
-
-.watch-back:hover,
 .watch-help a {
     color: var(--gold);
 }
@@ -69,10 +62,10 @@
     flex-wrap: wrap;
     gap: 8px 20px;
     margin-top: 10px;
-    color: #d9c8ea;
+    color: #ffffff;
 }
 
 .watch-help {
     margin-top: 18px;
-    color: #cdb8e0;
+    color: #ffffff;
 }

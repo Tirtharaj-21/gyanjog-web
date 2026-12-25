@@ -9,14 +9,9 @@
     color: var(--muted);
 }
 
+/* Space under the Back link (.back-link, styled in navigation-hover.css) */
 .lessons-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
     margin-bottom: 8px;
-    color: var(--pink-d);
-    font-weight: 600;
 }
 
 /* Category and lesson cards */

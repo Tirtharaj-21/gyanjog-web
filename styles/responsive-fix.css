@@ -84,17 +84,13 @@ h1, h2, h3, p, strong, small, blockquote, figcaption {
   }
 }
 
-/* 7. Header is sticky, so pages no longer need a fixed-header offset */
+/* 7. Top spacing. The header is fixed and its height is reserved by body padding
+   (animations.css); the pages' own top spacing is --page-top (global.css). */
 .hero { padding-top: clamp(40px, 7vw, 88px); }
 .mission-content { padding-top: 60px; }
-.gj-page, .ch-page { padding-top: 60px; padding-bottom: 60px; }
-.prof-details-page, .govt-course-details-page, .courses-subpage { padding-top: 40px; }
-html { scroll-padding-top: 130px; }
+.courses-subpage { padding-top: 40px; }
 
 /* 8. Mobile Chrome address bar */
-@media (max-width: 1180px) {
-  .links { max-height: calc(100dvh - 150px); }
-}
 .lightbox img { max-height: 80dvh; }
 
 /* 9. Tap targets and safe area */

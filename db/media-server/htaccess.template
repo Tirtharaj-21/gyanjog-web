@@ -1,0 +1,20 @@
+# Gyanjog lesson videos: only signed, unexpired links may download an .mp4.
+#
+# Upload as ".htaccess" to the top folder of media.gyanjog.org (the folder that holds
+# Child_Psychology_Module_1/, Career_Development/, ...), after replacing
+# REPLACE_WITH_MEDIA_SIGNING_SECRET with the exact MEDIA_SIGNING_SECRET value set in Vercel.
+#
+# Deploy the website first (it already sends signed links), then upload this file.
+# To switch the protection off again, delete this file.
+#
+# A link looks like  /Career_Development/lesson_1.mp4?e=20261224183000&t=<40 hex characters>
+#   e = expiry time on this server's clock (YYYYMMDDHHMMSS)
+#   t = sha1(secret + path + e), made by lib/student/media.js
+# Needs Apache 2.4 (ap_expr with sha1() and regex back-references).
+
+<If "%{REQUEST_URI} =~ m#\.mp4$#i && !(%{QUERY_STRING} =~ /^e=([0-9]{14})&t=([0-9a-f]{40})$/ && %{TIME} -le $1 && sha1('REPLACE_WITH_MEDIA_SIGNING_SECRET%{REQUEST_URI}$1') == $2)">
+    Require all denied
+</If>
+
+# Never list folder contents.
+Options -Indexes
