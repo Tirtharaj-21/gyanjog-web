@@ -399,6 +399,10 @@ export const faculty = [
   // ["Ipsita Basu", "Relationship Officer", "Krishna Nagar"],
   // ["Rinki Hazra Ghosh", "Relationship Officer", "Siliguri"],
   ["Sanu Kotal", "Social Media Manager", "West Medinipur"],
+  ["Subhadip maji", "Office Executive", "Bagnan"],
+  ["Chhandam Dawn", "Office Executive", "Bagnan"],
+  ["Tirtharaj Goswami", "Software Developer", "kolkata"],
+  ["Amrita Chaudhuri", "Mentor", "Kolkata"],
 ];
 
 // export const gallery = [

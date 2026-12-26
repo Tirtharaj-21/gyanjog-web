@@ -33,6 +33,7 @@ function Contact() {
     email: "",
     phone: "",
     course: null,
+    subject: "",
     message: "",
   });
 
@@ -67,7 +68,7 @@ function Contact() {
       return;
     }
     setSent(result.course || "our courses");
-    setF({ name: "", email: "", phone: "", course: "", message: "" });
+    setF({ name: "", email: "", phone: "", course: "", subject: "", message: "" });
   };
 
   return (
@@ -265,6 +266,21 @@ function Contact() {
                   </select>
                 </label>
               </div>
+
+              <label>
+                <span className="field-label">
+                  Subject
+                  <span className="optional"> (Optional)</span>
+                </span>
+
+                <input
+                  name="subject"
+                  value={f.subject}
+                  onChange={up}
+                  maxLength={150}
+                  placeholder="What is your enquiry about?"
+                />
+              </label>
 
               <label>
                 <span className="field-label">

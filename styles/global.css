@@ -3627,7 +3627,6 @@ textarea:focus {
 .faculty > div {
   min-height: 125px !important;
   padding: 20px !important;
-  gap: 20px !important;
 }
 
 

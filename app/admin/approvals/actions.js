@@ -94,11 +94,11 @@ export async function approveAction(_state, formData) {
   }
   if (result.error) return { error: result.error };
 
-  await sendLoginDetails({
+  const sent = await sendLoginDetails({
     memberId: id, accountId: result.account.accountId, email, phone: member.phone, name: member.name,
     course: member.course, studentId: result.studentId, password: result.account.created ? temp.password : null,
   });
-  done(id, "approved");
+  done(id, sent.delivered ? "approved" : "approved_not_sent");
 }
 
 // SEND BACK: the branch corrects the form and submits it again (it then returns to Pending).
@@ -193,9 +193,11 @@ export async function setLoginAction(_state, formData) {
   done(id, open ? "login_opened" : "login_closed");
 }
 
-// SEND / RESEND LOGIN DETAILS of an approved student: a new temporary password (the old one, or
-// the password the student chose, stops working at once), sent by email and phone. Also used for
-// students approved on the old website, who get their account here.
+// SEND / RESEND LOGIN DETAILS of an approved student: a new temporary password, sent by email and
+// phone. Also used for students approved on the old website, who get their account here.
+// A student who already has an account keeps the current password until the new one has reached
+// them: the new password replaces it only after the mail server accepted the email (or the SMS was
+// sent). If sending fails, nothing changes for the student and Head Office sees the reason.
 export async function sendLoginAction(_state, formData) {
   const user = await requireAdmin();
   const id = memberId(formData);
@@ -208,11 +210,10 @@ export async function sendLoginAction(_state, formData) {
   if (!EMAIL_PATTERN.test(email)) return { error: "This student has no valid email address. Add the email first." };
 
   const temp = await newTemporaryPassword();
+  // A new account starts with the new temporary password (there is no older password to keep).
   const account = await transaction(async (run) => {
     const attached = await attachAccount(run, { memberId: id, email, tempHash: temp.hash });
-    if (!attached.created) await replacePassword(run, attached.accountId, temp.hash);
     await linkEarlierEnrolments(run, { accountId: attached.accountId, email, phone: member.phone });
-    await logApproval(run, { memberId: id, action: "login_sent", user });
     return attached;
   }, ADMISSION_LOCK);
 
@@ -220,8 +221,13 @@ export async function sendLoginAction(_state, formData) {
     memberId: id, accountId: account.accountId, email, phone: member.phone, name: member.name, course: member.course,
     studentId: member.member_id || `GJ/${id}`, password: temp.password,
   });
+  await transaction(async (run) => {
+    if (sent.delivered && !account.created) await replacePassword(run, account.accountId, temp.hash);
+    if (sent.delivered) await logApproval(run, { memberId: id, action: "login_sent", user });
+  }, ADMISSION_LOCK);
+
   if (field(formData, "back") === "list") return { sent };
-  done(id, "login_sent");
+  done(id, sent.delivered ? "login_sent" : "login_failed");
 }
 
 // Head Office adds or corrects the email of a student who has no login account yet (for example an

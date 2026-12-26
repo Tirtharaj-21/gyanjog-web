@@ -20,15 +20,18 @@ export const metadata = { title: "Review Admission | Gyanjog Head Office" };
 
 const SAVED = {
   approved: "Approved. The login details have been sent (see Login below).",
+  approved_not_sent: "Approved, but the login details could not be sent. See the reason under Login below, fix it, then press Resend.",
   sent_back: "Sent back to the branch with your reason.",
   rejected: "Rejected. The record is kept and can be moved back to Pending.",
   pending: "Moved back to Pending.",
   login_closed: "The student's login is closed.",
   login_opened: "The student's login is open again.",
   login_sent: "New login details have been sent.",
+  login_failed: "The new login details could not be sent (see the reason under Login below). Nothing was changed: the student's current password still works.",
   email: "The email has been saved.",
   sidh: "The SIDH Candidate ID has been saved.",
 };
+const NOT_SENT = new Set(["approved_not_sent", "login_failed"]);
 const MESSAGE = { sent: "Sent", failed: "Failed", not_configured: "SMS not configured" };
 
 function Item({ label, children }) {
@@ -102,7 +105,11 @@ export default async function Page({ params, searchParams }) {
     <>
       <Link href="/admin/approvals" className="bp-link">‹ Approvals</Link>
       <h1 className="bp-title">Review admission</h1>
-      {SAVED[saved] && <p className="bp-alert bp-alert-ok" role="status">{SAVED[saved]}</p>}
+      {SAVED[saved] && (
+        <p className={`bp-alert ${NOT_SENT.has(saved) ? "bp-alert-error" : "bp-alert-ok"}`} role={NOT_SENT.has(saved) ? "alert" : "status"}>
+          {SAVED[saved]}
+        </p>
+      )}
 
       <section className="bp-panel">
         <div className="bp-student-head">
@@ -222,9 +229,13 @@ export default async function Page({ params, searchParams }) {
               <Item label="Login ID">{account?.email ?? admission.email}</Item>
               <Item label="Account">
                 {!account ? "Not created yet (approved on the old website)"
-                  : Number(account.must_change_password) === 1
-                    ? `Temporary password sent; it works until ${account.temp_expires ?? "—"} (${TEMP_PASSWORD_HOURS} hours)`
-                    : "The student has chosen a password"}
+                  : messages.loginEmail?.status === "failed" && messages.loginPhone?.status !== "sent"
+                    ? `Temporary password created, but email failed – ${messages.loginEmail.detail || "unknown reason"}`
+                    : Number(account.must_change_password) === 1
+                      ? messages.loginEmail?.status === "sent" || messages.loginPhone?.status === "sent"
+                        ? `Temporary password sent; it works until ${account.temp_expires ?? "—"} (${TEMP_PASSWORD_HOURS} hours)`
+                        : "Temporary password created, not sent yet"
+                      : "The student has chosen a password"}
               </Item>
               <Item label="Email">
                 {messages.email ? `${MESSAGE[messages.email.status]} (${messages.email.created_at})${messages.email.detail ? ` – ${messages.email.detail}` : ""}` : "Nothing sent yet"}
