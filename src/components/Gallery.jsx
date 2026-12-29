@@ -1,72 +1,38 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { gallery } from "../data/siteData";
+import { galleryPlaceholders } from "../data/galleryPlaceholders";
 import Heading from "./Heading";
+
+// Real card widths (styles/global.css: .gallery-marquee-card), so each card downloads a
+// thumbnail of its own size instead of a full-width photo.
+const CARD_SIZES = "(max-width: 600px) 220px, (max-width: 1024px) 270px, 340px";
 
 function Gallery() {
   const [a, setA] = useState(null);
-  const [imagesReady, setImagesReady] = useState(false);
+  // The photos start loading when the gallery is close to the screen. Until then (and while each
+  // photo loads) every card shows a tiny blurred preview, so the moving rows never show empty cards.
+  const [near, setNear] = useState(false);
+  const sectionRef = useRef(null);
 
-  // Preload all gallery images
   useEffect(() => {
-    let cancelled = false;
-
-    const preloadImage = (src) => {
-      return new Promise((resolve) => {
-        const image = new window.Image();
-        let finished = false;
-
-        const finish = (success) => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timeout);
-          resolve(success);
-        };
-
-        const timeout = setTimeout(() => {
-          console.warn("Image loading timeout:", src);
-          finish(image.naturalWidth > 0);
-        }, 8000);
-
-        image.onload = async () => {
-          try {
-            await image.decode();
-          } catch {
-            // Continue if the browser cannot decode separately
-          }
-
-          finish(image.naturalWidth > 0);
-        };
-
-        image.onerror = () => {
-          console.error("Failed to load image:", src);
-          finish(false);
-        };
-
-        image.src = src;
-
-        if (image.complete) {
-          finish(image.naturalWidth > 0);
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          observer.disconnect();
         }
-      });
-    };
-
-    const loadImages = async () => {
-      await Promise.all(
-        gallery.map((item) => preloadImage(`/images/seminar/${item.image}`)),
-      );
-
-      if (!cancelled) {
-        setImagesReady(true);
-      }
-    };
-
-    loadImages();
-
-    return () => {
-      cancelled = true;
-    };
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -98,7 +64,7 @@ function Gallery() {
               key={group}
               aria-hidden={group === 1}
             >
-              {items.map((item, i) => (
+              {items.map((item) => (
                 <button
                   type="button"
                   className="gallery-marquee-card"
@@ -114,14 +80,27 @@ function Gallery() {
                   }}
                   tabIndex={group === 1 ? -1 : 0}
                   aria-label={`Open photo: ${item.title}`}
+                  style={{
+                    backgroundImage: `url(${galleryPlaceholders[item.image]})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                  }}
                 >
-                  <Image width={1200} height={800} sizes="(max-width: 768px) 100vw, 1200px"
-                    src={`/images/seminar/${item.image}`}
-                    alt={group === 1 ? "" : item.title}
-                    loading="eager"
-                    decoding="async"
-                    draggable="false"
-                  />
+                  {near && (
+                    // The second copy of each row uses the same file, so it is downloaded once.
+                    <Image
+                      width={1200}
+                      height={800}
+                      sizes={CARD_SIZES}
+                      src={`/images/seminar/${item.image}`}
+                      alt={group === 1 ? "" : item.title}
+                      loading="eager"
+                      decoding="async"
+                      draggable="false"
+                      placeholder="blur"
+                      blurDataURL={galleryPlaceholders[item.image]}
+                    />
+                  )}
 
                   <div className="gallery-marquee-caption">
                     <span>{item.title}</span>
@@ -137,7 +116,7 @@ function Gallery() {
   };
 
   return (
-    <section className="section gallery-section" id="gallery">
+    <section className="section gallery-section" id="gallery" ref={sectionRef}>
       <div className="wrap">
         <Heading
           title="Life at Gyanjog"
@@ -146,17 +125,11 @@ function Gallery() {
       </div>
 
       <div className="gallery-marquee">
-        {imagesReady ? (
-          <>
-            {renderRow(firstRow)}
-            {renderRow(secondRow, true)}
-          </>
-        ) : (
-          <div className="gallery-loading">Loading gallery...</div>
-        )}
+        {renderRow(firstRow)}
+        {renderRow(secondRow, true)}
       </div>
 
-      {/* Lightbox */}
+      {/* Lightbox: the large version is downloaded only when a photo is opened. */}
       {a !== null && gallery[a] && (
         <div
           className="lightbox"
@@ -172,9 +145,15 @@ function Gallery() {
             <X />
           </button>
 
-          <Image width={1200} height={800} sizes="(max-width: 768px) 100vw, 1200px"
+          <Image
+            width={1200}
+            height={800}
+            sizes="(max-width: 1200px) 100vw, 1200px"
             src={`/images/seminar/${gallery[a].image}`}
             alt={gallery[a].title}
+            loading="eager"
+            placeholder="blur"
+            blurDataURL={galleryPlaceholders[gallery[a].image]}
             onClick={(e) => e.stopPropagation()}
           />
 

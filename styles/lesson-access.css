@@ -1,0 +1,219 @@
+/* Head Office › Lesson Access (/admin/lessons). Loaded only by that page and every rule is scoped
+   to .la, so the other portal forms keep their look.
+
+   Why the checkboxes were huge: branch-portal.css gave every portal input width: 100%,
+   min-height: 46px and padding (now fixed there for all portal checkboxes), and global.css
+   gives every input padding and makes every label a grid. The checkbox rules below also set the
+   20px size and are specific enough (0,4,1) to need no !important. */
+
+.la-intro { margin: -6px 0 22px; }
+
+.la-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-bottom: 16px;
+}
+
+/* ---------- Buttons and save status ---------- */
+.la .la-btn { padding: 9px 20px; font-size: .95rem; white-space: nowrap; }
+.la .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.la .btn[aria-busy="true"] { opacity: .75; cursor: wait; }
+.la .btn-pink:disabled:hover { background: var(--pink); }
+.la .btn-line:hover { background: var(--pink); color: #fff; }
+
+.la-status-slot:empty { display: none; }
+.la-status { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.la-status-ok { color: #155d35; }
+.la-status-dirty { color: #8a4b00; }
+.la-status-error { color: #9b1c1c; }
+
+/* ---------- Every course ---------- */
+.la-every {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 20px 24px;
+}
+.la-every-text { flex: 1 1 300px; min-width: 0; }
+.la-every-text label { display: block; font-weight: 700; font-size: 1.05rem; color: var(--ink); cursor: pointer; }
+.la-every-text p { margin-top: 4px; font-size: .92rem; line-height: 1.5; }
+.la-every-controls { display: flex; align-items: center; gap: 12px; }
+.la-every > .la-status-slot { flex-basis: 100%; text-align: right; }
+.la-switch-state { min-width: 2em; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.la-note {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #c9daf0;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--pink-d);
+  font-size: .92rem;
+}
+
+/* Toggle switch: a real checkbox drawn as a switch. */
+.bp-dashboard .la input.la-switch[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #6f7c90;
+  cursor: pointer;
+  transition: background .2s;
+}
+.bp-dashboard .la input.la-switch[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform .2s;
+}
+.bp-dashboard .la input.la-switch[type="checkbox"]:checked { background: var(--pink); }
+.bp-dashboard .la input.la-switch[type="checkbox"]:checked::before { transform: translateX(20px); }
+.bp-dashboard .la input.la-switch[type="checkbox"]:focus { outline: none; }
+.bp-dashboard .la input.la-switch[type="checkbox"]:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.bp-dashboard .la input.la-switch[type="checkbox"]:disabled { cursor: wait; opacity: .7; }
+
+/* ---------- Search ---------- */
+.la-search { margin: 6px 0 14px; }
+.la-search .bp-search-field { flex: 0 1 420px; }
+.la-search-count { font-size: .9rem; }
+.la-empty { padding: 18px 22px; color: var(--muted); }
+
+/* ---------- Course cards ---------- */
+.la-course-title { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.la-course-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--ff);
+  text-align: left;
+  cursor: pointer;
+}
+.la-course-head:hover .la-course-name { color: var(--pink); }
+.la-course-head:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.la-course-name { flex: 1 1 auto; min-width: 0; font: 700 1.05rem/1.35 var(--fd); }
+.la-course-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; }
+.la-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #c9daf0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--pink-d);
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.la-badge-offline { border-color: #e5d8bb; background: #f8f3e7; color: #6b4a12; }
+.la-badge-muted { border-color: var(--line); background: #f1f3f6; color: var(--muted); }
+.la-count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.la-dirty-tag { color: #8a4b00; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.la-chevron { flex: none; color: var(--muted); transition: transform .2s; }
+.la-course-head[aria-expanded="true"] .la-chevron { transform: rotate(180deg); }
+
+.la-course-body { padding: 0 20px 20px; border-top: 1px solid var(--line); }
+.la-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+/* "All series" on its own row, a thin line below it. */
+.la-all-row { padding: 14px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.la .la-all { display: inline-flex; align-items: center; gap: 12px; font-weight: 400; cursor: pointer; }
+
+/* Equal-width series grid: 3 / 2 / 1 columns by the width of the card itself. */
+.la-grid-wrap { container-type: inline-size; }
+.la-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container (min-width: 440px) { .la-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 720px) { .la-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.la .la-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 400;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.la .la-choice:hover { border-color: #9db6da; }
+.la .la-choice:has(input:checked) { border-color: var(--pink); background: #f2f6fc; }
+.la-choice-text { display: grid; gap: 2px; min-width: 0; }
+.la-choice-name { color: var(--ink); font-weight: 500; line-height: 1.35; }
+.la-choice-meta { color: var(--muted); font-size: .82rem; }
+
+/* 20px checkboxes, undoing the portal's 100%-wide input rule. */
+.bp-dashboard .la input.la-check[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--pink);
+  cursor: inherit;
+}
+.la-all .la-check { margin-top: 0; }
+.bp-dashboard .la input.la-check[type="checkbox"]:focus { outline: none; }
+.bp-dashboard .la input.la-check[type="checkbox"]:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+/* "Every course" is on: choices stay visible with their ticks, but look and act disabled. */
+.la-fieldset:disabled .la-all-row,
+.la-fieldset:disabled .la-grid { opacity: .55; }
+.la .la-fieldset:disabled .la-choice,
+.la .la-fieldset:disabled .la-all { cursor: not-allowed; }
+.la .la-fieldset:disabled .la-choice:hover { border-color: var(--line); }
+.la .la-fieldset:disabled .la-choice:has(input:checked) { border-color: #8ea6c8; }
+
+.la-course-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; margin-top: 18px; }
+
+/* ---------- Confirmation ---------- */
+.la-dialog {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: 0 24px 60px #0b1f3f40;
+  color: var(--ink);
+}
+.la-dialog::backdrop { background: #0b1f3f80; }
+.la-dialog h2 { margin-bottom: 10px; font-size: 1.25rem; }
+.la-dialog-body { display: grid; gap: 10px; line-height: 1.55; }
+.la-dialog ul { max-height: 40vh; overflow: auto; padding-left: 20px; list-style: disc; font-weight: 600; }
+.la-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .la-every { padding: 18px; }
+  .la-every-controls { width: 100%; justify-content: flex-end; }
+  .la-course-head { flex-wrap: wrap; padding: 14px 16px; }
+  .la-course-name { flex-basis: calc(100% - 40px); }
+  .la-course-meta { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .la-course-body { padding: 0 16px 16px; }
+  .la-search .bp-search-field { flex: none; }
+}

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { notFound } from "next/navigation";
+import ApprovalSearch from "@/app/admin/_components/ApprovalSearch";
 import { APPROVAL_STATUSES } from "@/lib/portal/approval-status";
-import { approvalCourses, APPROVAL_TABS, listApprovals } from "@/lib/portal/approvals";
+import { approvalCourses, APPROVAL_TABS, cleanSearch, listApprovals } from "@/lib/portal/approvals";
 import { inr } from "@/lib/portal/format";
 import { requireUser } from "@/lib/portal/session";
 import { listBranches } from "@/lib/portal/students";
@@ -19,10 +19,39 @@ export default async function Page({ searchParams }) {
     branch: text(params.branch),
     course: text(params.course),
     kind: ["nsdc", "online"].includes(text(params.kind)) ? text(params.kind) : "",
-    search: text(params.q).trim(),
+    search: cleanSearch(text(params.q)),
   };
-  const { counts, rows, total, page, pages, tab } = await listApprovals({ ...filters, tab: text(params.tab), page: text(params.page) });
   const [branches, courses] = await Promise.all([listBranches(), approvalCourses()]);
+  // A failed search shows an error, never an empty table that looks like "no students".
+  let result = null;
+  try {
+    result = await listApprovals({ ...filters, tab: text(params.tab), page: text(params.page) });
+  } catch (error) {
+    console.error("Approvals list failed:", error?.code ?? error?.message); // never the search text
+  }
+  const tab = result?.tab ?? (APPROVAL_TABS.includes(text(params.tab)) ? text(params.tab) : "pending");
+  const searchForm = (
+    <ApprovalSearch
+      key={JSON.stringify([tab, filters])}
+      tab={tab}
+      filters={filters}
+      branches={branches.map((b) => b.branch_name)}
+      courses={courses}
+    />
+  );
+
+  if (!result) {
+    return (
+      <>
+        <h1 className="bp-title">Approvals</h1>
+        {searchForm}
+        <p className="bp-alert bp-alert-error" role="alert">
+          The list could not be loaded: the database did not answer. Please try again in a moment.
+        </p>
+      </>
+    );
+  }
+  const { counts, rows, total, page, pages } = result;
 
   // Keeps the filters in every tab and page link (no personal data: only the typed search).
   const link = (extra) => {
@@ -33,6 +62,9 @@ export default async function Page({ searchParams }) {
     return `/admin/approvals?${values}`;
   };
   const filtered = filters.branch || filters.course || filters.kind || filters.search;
+  const tabLabel = APPROVAL_STATUSES[tab].label;
+  // While searching, where else the search found students (e.g. under Approved instead of Pending).
+  const elsewhere = APPROVAL_TABS.filter((t) => t !== tab && counts[t] > 0);
 
   return (
     <>
@@ -45,35 +77,28 @@ export default async function Page({ searchParams }) {
         ))}
       </nav>
 
-      <form className="bp-search" role="search">
-        <input type="hidden" name="tab" value={tab} />
-        <label className="bp-search-field">
-          <Search size={18} aria-hidden="true" />
-          <input type="search" name="q" defaultValue={filters.search} maxLength={100}
-            placeholder="Name, phone or registration number" aria-label="Search admissions" />
-        </label>
-        <select name="branch" defaultValue={filters.branch} aria-label="Branch">
-          <option value="">All branches</option>
-          <option value="Head Office">Head Office</option>
-          <option value="online">Online form (no branch)</option>
-          {branches.map((b) => <option key={b.id} value={b.branch_name}>{b.branch_name}</option>)}
-        </select>
-        <select name="course" defaultValue={filters.course} aria-label="Course">
-          <option value="">All courses</option>
-          {courses.map((c) => <option key={c} value={c}>{c}</option>)}
-        </select>
-        <select name="kind" defaultValue={filters.kind} aria-label="Online or NSDC">
-          <option value="">Online and NSDC</option>
-          <option value="nsdc">NSDC</option>
-          <option value="online">Online</option>
-        </select>
-        <button className="btn btn-pink">Filter</button>
-        {filtered && <Link href={`/admin/approvals?tab=${tab}`} className="bp-link">Clear</Link>}
-      </form>
+      {searchForm}
+
+      {filters.search && (
+        <p className="adm-result" role="status">
+          <span>
+            {total > 0
+              ? <>{total} result{total === 1 ? "" : "s"} for ‘{filters.search}’ in {tabLabel}</>
+              : <>No students found for ‘{filters.search}’ in {tabLabel}</>}
+          </span>
+          {elsewhere.map((t) => (
+            <Link key={t} href={link({ tab: t, page: 1 })} className="adm-result-link">
+              {counts[t]} found in {APPROVAL_STATUSES[t].label}
+            </Link>
+          ))}
+        </p>
+      )}
 
       {rows.length === 0 ? (
         <div className="bp-empty">
-          {filtered ? "No admissions match these filters." : `No admissions are ${APPROVAL_STATUSES[tab].label.toLowerCase()}.`}
+          {filters.search
+            ? `No students found for ‘${filters.search}’ in ${tabLabel}.`
+            : filtered ? "No admissions match these filters." : `No admissions are ${tabLabel.toLowerCase()}.`}
         </div>
       ) : (
         <div className="bp-table-wrap">

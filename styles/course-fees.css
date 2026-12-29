@@ -1,0 +1,238 @@
+/* Head Office › Courses & Fees (/branch-portal/courses). Loaded only by that page; every rule is
+   scoped to .cm or the page's own cm- classes (cf- is taken by the admission form's fee box). Same look as Lesson Access (styles/lesson-access.css). */
+
+.cm-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: -4px 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #c9daf0;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--pink-d);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.cm-note svg { flex: none; margin-top: 2px; }
+
+.cm-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  margin-bottom: 16px;
+}
+.cm-card[hidden] { display: none; }
+.cm-empty { padding: 18px 22px; color: var(--muted); }
+
+/* ---------- Search and filter ---------- */
+.cm-toolbar { margin-bottom: 14px; }
+.cm-toolbar .bp-search-field { flex: 0 1 380px; }
+.cm-filter { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.cm-filter-btn {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 .92rem var(--ff);
+  cursor: pointer;
+}
+.cm-filter-btn:hover { color: var(--pink); }
+.cm-filter-btn[aria-pressed="true"] { background: var(--pink); color: #fff; }
+.cm-filter-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.cm-count { font-size: .9rem; }
+
+/* ---------- Course card header ---------- */
+.cm-course-title { margin: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.cm-course-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--ff);
+  text-align: left;
+  cursor: pointer;
+}
+.cm-course-head:hover .cm-course-name { color: var(--pink); }
+.cm-course-head:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.cm-course-name { flex: 1 1 auto; min-width: 0; font: 700 1.05rem/1.35 var(--fd); }
+.cm-course-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; }
+.cm-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #c9daf0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--pink-d);
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cm-badge-offline { border-color: #e5d8bb; background: #f8f3e7; color: #6b4a12; }
+.cm-badge-active { border-color: #bfe5cf; background: #e9f7ef; color: #155d35; }
+.cm-badge-muted { border-color: var(--line); background: #f1f3f6; color: var(--muted); }
+.cm-summary { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+.cm-fee-missing { color: #8a4b00; font-weight: 600; }
+.cm-dirty-tag { color: #8a4b00; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.cm-chevron { flex: none; color: var(--muted); transition: transform .2s; }
+.cm-course-head[aria-expanded="true"] .cm-chevron { transform: rotate(180deg); }
+
+/* ---------- Course card body: groups of fields ---------- */
+.cm-course-body { padding: 4px 20px 0; border-top: 1px solid var(--line); }
+.cm-group { min-width: 0; margin: 0; padding: 16px 0 4px; border: 0; }
+.cm-group + .cm-group { border-top: 1px dashed var(--line); }
+.cm-group-title {
+  float: left; /* keeps the legend inside the fieldset's flow */
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--pink-d);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.cm-group-help { clear: both; margin: 0 0 6px; color: var(--muted); font-size: .85rem; }
+.cm-grid-wrap { clear: both; container-type: inline-size; padding-top: 6px; }
+
+/* Equal columns by the width of the card itself: 3 on desktop, 2 on tablet, 1 on mobile. */
+.cm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 16px; align-items: start; }
+@container (min-width: 440px) { .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 640px) { .cm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The three installments sit side by side whenever there is room for them. */
+@container (min-width: 520px) { .cm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.cm-field { display: grid; gap: 6px; min-width: 0; }
+.cm-label {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 44px boxes. The portal's input rule (branch-portal.css) is 0,3,1; these are more specific. */
+.cm-money { position: relative; }
+.cm-rupee {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+.bp-dashboard .cm .cm-field input.cm-input[type] {
+  width: 100%;
+  height: 44px;
+  min-height: 0;
+  padding: 0 14px 0 32px;
+  border: 1px solid #b5c7e2;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.bp-dashboard .cm .cm-field input.cm-input-plain[type] { padding-left: 14px; }
+.bp-dashboard .cm .cm-field input.cm-input[type]:focus { outline: 2px solid var(--pink); outline-offset: 0; border-color: transparent; }
+.bp-dashboard .cm .cm-field input.cm-input[type][aria-invalid="true"] { border-color: #c62828; background: #fffafa; }
+.bp-dashboard .cm .cm-field input.cm-input[type]:disabled { background: #f4f6f9; color: var(--muted); }
+.cm-input::placeholder { color: #6b7486; }
+
+.cm-msg { margin: 0; font-size: .82rem; line-height: 1.4; }
+.cm-msg-error { color: #9b1c1c; font-weight: 600; }
+.cm-msg-warn { color: #8a4b00; font-weight: 600; }
+
+.cm-total { margin: 10px 0 6px; color: var(--muted); font-size: .9rem; }
+.cm-total strong { color: var(--ink); font-size: 1rem; }
+
+/* "Active" toggle: a real checkbox drawn as a switch, in a 44px row like the boxes beside it. */
+.cm .cm-switch-row { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.bp-dashboard .cm input.cm-switch[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #6f7c90;
+  cursor: pointer;
+  transition: background .2s;
+}
+.bp-dashboard .cm input.cm-switch[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform .2s;
+}
+.bp-dashboard .cm input.cm-switch[type="checkbox"]:checked { background: var(--pink); }
+.bp-dashboard .cm input.cm-switch[type="checkbox"]:checked::before { transform: translateX(20px); }
+.bp-dashboard .cm input.cm-switch[type="checkbox"]:focus { outline: none; }
+.bp-dashboard .cm input.cm-switch[type="checkbox"]:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.bp-dashboard .cm input.cm-switch[type="checkbox"]:disabled { cursor: wait; opacity: .7; }
+
+/* ---------- Save row ---------- */
+.cm-course-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line);
+}
+.cm .cm-btn { padding: 9px 20px; font-size: .95rem; white-space: nowrap; }
+.cm .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.cm .btn[aria-busy="true"] { opacity: .75; cursor: wait; }
+.cm .btn-pink:disabled:hover { background: var(--pink); }
+.cm .btn-line:hover { background: var(--pink); color: #fff; }
+
+.cm-status-slot:empty { display: none; }
+.cm-status { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+.cm-status-ok { color: #155d35; }
+.cm-status-dirty { color: #8a4b00; }
+.cm-status-error { color: #9b1c1c; }
+
+/* ---------- Confirmation ---------- */
+.cm-dialog {
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--r);
+  box-shadow: 0 24px 60px #0b1f3f40;
+  color: var(--ink);
+}
+.cm-dialog::backdrop { background: #0b1f3f80; }
+.cm-dialog h2 { margin-bottom: 10px; font-size: 1.25rem; }
+.cm-dialog-body { line-height: 1.55; }
+.cm-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .cm-toolbar .bp-search-field { flex: none; }
+  .cm-filter { align-self: flex-start; }
+  .cm-course-head { flex-wrap: wrap; padding: 14px 16px; }
+  .cm-course-name { flex-basis: calc(100% - 40px); }
+  .cm-course-meta { order: 3; flex-basis: 100%; justify-content: flex-start; }
+  .cm-summary { white-space: normal; }
+  .cm-course-body { padding: 4px 16px 0; }
+}

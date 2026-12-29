@@ -20,7 +20,7 @@ export const metadata = {
   description: siteConfig.defaultDescription,
   applicationName: siteConfig.name,
   category: "education",
-  icons: { icon: "/assets/logo.webp", shortcut: "/assets/logo.webp", apple: "/assets/logo.webp" },
+  icons: { icon: "/assets/logo-192.webp", shortcut: "/assets/logo-192.webp", apple: "/assets/logo-192.webp" },
   manifest: "/manifest.webmanifest",
 };
 

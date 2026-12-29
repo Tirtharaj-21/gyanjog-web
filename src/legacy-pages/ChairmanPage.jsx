@@ -64,7 +64,7 @@ export default function ChairmanPage() {
         <section className="ch-hero">
           <Reveal className="ch-photo">
             <div className="ch-photo-frame">
-              <Image width={1021} height={768} sizes="(max-width: 768px) 100vw, 1200px"
+              <Image width={1021} height={768} sizes="(max-width: 767px) calc(100vw - 40px), 380px" priority
                 src={img("mic.webp")}
                 alt="Chandan Chakraborty, Founder and Chairman of Gyanjog"
               />

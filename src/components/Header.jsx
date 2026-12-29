@@ -113,7 +113,7 @@ function Header() {
       <div className="brand-bar">
         <div className="wrap brand-bar-inner">
           {/* Left: Skill India */}
-          <Image width={673} height={536} sizes="(max-width: 768px) 100vw, 1200px" priority
+          <Image width={673} height={536} sizes="(max-width: 900px) 63px, 100px" priority
             className="brand-logo logo-skill"
             src={img("skill-india-logo.webp")}
             alt="Skill India - Kaushal Bharat, Kushal Bharat"
@@ -122,7 +122,7 @@ function Header() {
           {/* Center: NSDC */}
           {/* <div className="brand-mid"> */}
           <span className="logo-divider" aria-hidden="true"></span>
-          <Image width={452} height={252} sizes="(max-width: 768px) 100vw, 1200px" priority
+          <Image width={452} height={252} sizes="(max-width: 900px) 103px, 164px" priority
             className="brand-logo logo-nsdc"
             src={img("nsdc_logo.webp")}
             alt="NSDC"
@@ -132,7 +132,7 @@ function Header() {
           {/* Right: Gyanjog logo + name + subheading */}
           {/* <div className="brand-right"> */}
           <Link to="/" aria-label="Gyanjog Home" onClick={() => setOpen(false)}>
-            <Image width={1439} height={1093} sizes="(max-width: 768px) 100vw, 1200px" priority
+            <Image width={1439} height={1093} sizes="(max-width: 900px) 60px, 95px" priority
               className="brand-logo logo-gyanjog"
               src={img("logo.webp")}
               alt="Gyanjog Institute Logo"

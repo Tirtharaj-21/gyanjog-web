@@ -1,12 +1,14 @@
 "use server";
 
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { query, transaction } from "@/lib/db";
 import { requireUser } from "@/lib/portal/session";
 import { lessonCategories } from "@/src/data/lessonVideos";
 
 // Head Office chooses which recorded-lesson series each course may watch (lesson_access table,
-// read by every lesson page of the student portal).
+// read by every lesson page of the student portal). Both actions answer with { ok, error } so the
+// page can show "Saving...", "Saved" or the error without leaving the page.
 
 async function requireAdmin() {
   const user = await requireUser();
@@ -15,27 +17,42 @@ async function requireAdmin() {
 }
 
 // One course: "*" (every series) or the ticked series. Replaces that course's rows.
-export async function saveCourseLessonsAction(formData) {
+export async function saveCourseLessons(input) {
   await requireAdmin();
-  const course = String(formData.get("course") ?? "");
-  const [known] = await query("SELECT name FROM course WHERE name = ?", [course]);
-  if (!known) redirect("/admin/lessons?error=course");
+  const course = typeof input?.course === "string" ? input.course : "";
   const valid = new Set(lessonCategories.map((c) => c.slug));
-  const chosen = formData.get("all") === "on" ? ["*"] : formData.getAll("category").map(String).filter((slug) => valid.has(slug));
-  await transaction(async (run) => {
-    await run("DELETE FROM lesson_access WHERE course = ?", [course]);
-    for (const slug of chosen) await run("INSERT INTO lesson_access (course, category_slug) VALUES (?, ?)", [course, slug]);
-  });
-  redirect(`/admin/lessons?saved=${encodeURIComponent(course)}`);
+  const picked = Array.isArray(input?.categories)
+    ? [...new Set(input.categories.map(String).filter((slug) => valid.has(slug)))]
+    : [];
+  const chosen = input?.all === true ? ["*"] : picked;
+  try {
+    const [known] = await query("SELECT name FROM course WHERE name = ?", [course]);
+    if (!known) return { ok: false, error: "That course was not found. Refresh the page and try again." };
+    await transaction(async (run) => {
+      await run("DELETE FROM lesson_access WHERE course = ?", [course]);
+      for (const slug of chosen) await run("INSERT INTO lesson_access (course, category_slug) VALUES (?, ?)", [course, slug]);
+    });
+  } catch (error) {
+    console.error(`Lesson access for "${course}" not saved:`, error?.code ?? error?.message);
+    return { ok: false, error: "Not saved: the database could not be reached. Please try again." };
+  }
+  revalidatePath("/admin/lessons");
+  return { ok: true };
 }
 
 // The rule for every course at once: every approved student may watch every series.
-export async function setEveryCourseAction(formData) {
+export async function setEveryCourse(input) {
   await requireAdmin();
-  if (formData.get("every") === "on") {
-    await query("INSERT IGNORE INTO lesson_access (course, category_slug) VALUES ('*', '*')");
-  } else {
-    await query("DELETE FROM lesson_access WHERE course = '*'");
+  try {
+    if (input?.every === true) {
+      await query("INSERT IGNORE INTO lesson_access (course, category_slug) VALUES ('*', '*')");
+    } else {
+      await query("DELETE FROM lesson_access WHERE course = '*'");
+    }
+  } catch (error) {
+    console.error("Lesson access for every course not saved:", error?.code ?? error?.message);
+    return { ok: false, error: "Not saved: the database could not be reached. Please try again." };
   }
-  redirect("/admin/lessons?saved=every");
+  revalidatePath("/admin/lessons");
+  return { ok: true };
 }

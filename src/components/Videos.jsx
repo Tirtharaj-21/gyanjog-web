@@ -43,7 +43,7 @@ function Videos() {
               >
                 <div className="thumb">
                   {/* Original thumbnail */}
-                  <Image width={480} height={360} sizes="(max-width: 768px) 100vw, 1200px"
+                  <Image width={480} height={360} sizes="(max-width: 600px) calc(100vw - 40px), 380px"
                     loading="lazy"
                     src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`}
                     alt=""

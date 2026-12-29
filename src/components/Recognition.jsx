@@ -11,7 +11,7 @@ function Recognition() {
 
         <div className="recognition-card">
           <div className="recognition-image">
-            <Image width={4910} height={3594} sizes="(max-width: 768px) 100vw, 1200px"
+            <Image width={2400} height={1757} sizes="(max-width: 760px) calc(100vw - 80px), 664px" priority
               src="/images/gyanjog-certificate.webp"
               alt="Gyanjog Institute Certificate"
             />

@@ -33,7 +33,7 @@ function BranchPortrait({ src, name }) {
   }
 
   return (
-    <Image width={1200} height={1600} sizes="(max-width: 768px) 100vw, 1200px"
+    <Image width={1200} height={1600} sizes="(max-width: 768px) 266px, 306px"
       src={src}
       alt={`${name}, Branch Head`}
       className="branch-portrait-img"

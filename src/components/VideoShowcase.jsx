@@ -14,13 +14,16 @@ function VideoShowcase() {
         </div>
 
         <div className="video-showcase-player">
+          {/* preload="none": nothing but the poster is downloaded until the
+              visitor presses play. */}
           <video
             controls
-            autoPlay
-            muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
+            poster="/videos/gyanjog-video-poster.webp"
+            width={1024}
+            height={576}
             aria-label="Gyanjog events and activities"
           >
             <source src="/videos/gyanjog_video.mp4" type="video/mp4" />

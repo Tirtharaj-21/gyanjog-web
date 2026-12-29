@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileText, TriangleAlert } from "lucide-react";
+import BackToApprovals from "@/app/admin/_components/BackToApprovals";
 import SendLoginButton from "@/app/admin/_components/SendLoginButton";
 import {
   EmailForm, LoginSwitch, MoveToPendingButton, PendingActions, SentBackActions,
@@ -103,7 +103,7 @@ export default async function Page({ params, searchParams }) {
 
   return (
     <>
-      <Link href="/admin/approvals" className="bp-link">‹ Approvals</Link>
+      <BackToApprovals />
       <h1 className="bp-title">Review admission</h1>
       {SAVED[saved] && (
         <p className={`bp-alert ${NOT_SENT.has(saved) ? "bp-alert-error" : "bp-alert-ok"}`} role={NOT_SENT.has(saved) ? "alert" : "status"}>

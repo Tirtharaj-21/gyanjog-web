@@ -3,6 +3,10 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  // The portal searches keep the typed text (which can be a phone number) in the page address
+  // (?q=...). Leave those requests out of the development request log. Production does not log
+  // requests itself.
+  logging: { incomingRequests: { ignore: [/[?&]q=/] } },
   experimental: {
     // Admission form uploads (up to three 1 MB files). Vercel's request limit is 4.5 MB.
     serverActions: { bodySizeLimit: "4mb" },

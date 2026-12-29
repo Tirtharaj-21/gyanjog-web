@@ -33,7 +33,7 @@ function Team() {
           <Image
             width={936}
             height={960}
-            sizes="(max-width: 768px) 100vw, 1200px"
+            sizes="300px"
             className="petal"
             src={img("chairman.webp")}
             alt="Chandan Chakraborty"

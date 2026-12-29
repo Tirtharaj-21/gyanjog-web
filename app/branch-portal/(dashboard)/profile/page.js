@@ -34,8 +34,13 @@ export default async function Page() {
           </div>
 
           <div className="bp-idcard-info">
-            <small>Branch Head</small>
-            <h2>{user.owner || "Not recorded"}</h2>
+            {/* Missing details are left out rather than shown as "Not recorded". */}
+            {user.owner && (
+              <>
+                <small>Branch Head</small>
+                <h2>{user.owner}</h2>
+              </>
+            )}
             <p className="bp-idcard-branch"><Building2 size={17} aria-hidden="true" />{user.branchName}</p>
 
             <div className="bp-idcard-code">
@@ -47,20 +52,24 @@ export default async function Page() {
             </div>
 
             <dl>
-              <div>
-                <dt><MapPin size={16} aria-hidden="true" />Address</dt>
-                <dd>{user.address || "Not recorded"}</dd>
-              </div>
+              {user.address && (
+                <div>
+                  <dt><MapPin size={16} aria-hidden="true" />Address</dt>
+                  <dd>{user.address}</dd>
+                </div>
+              )}
               {user.phone && (
                 <div>
                   <dt><Phone size={16} aria-hidden="true" />Phone</dt>
                   <dd>{user.phone}</dd>
                 </div>
               )}
-              <div>
-                <dt><Mail size={16} aria-hidden="true" />Email ID</dt>
-                <dd>{user.email || "Not set – ask Head Office to add it (needed for password reset)"}</dd>
-              </div>
+              {user.email && (
+                <div>
+                  <dt><Mail size={16} aria-hidden="true" />Email ID</dt>
+                  <dd>{user.email}</dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>

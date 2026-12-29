@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { query, transaction } from "@/lib/db";
 import { commissionFor, field, isoDate, latin1, todayIst } from "@/lib/portal/enrolment";
 import { logApproval } from "@/lib/portal/admissions";
-import { parseCourseForm, updateCourse } from "@/lib/portal/course-fees";
+import { listCourses, parseCourseForm, updateCourse } from "@/lib/portal/course-fees";
 import { readUpload, saveUpload } from "@/lib/portal/files";
 import { PAYMENT_METHODS } from "@/lib/portal/form-options";
 import { requireUser } from "@/lib/portal/session";
@@ -115,16 +115,31 @@ export async function updateSidhAction(_state, formData) {
 }
 
 // Head Office only: Courses & Fees. Students already registered keep the fee saved with them.
-export async function updateCourseAction(_state, formData) {
+// Courses & Fees: one course. `input` is { id, duration, active, courseFee, ... } with the fees as
+// digit strings ("" = not set). The same checks as before run here on the server, whatever the
+// page sent. Answers { ok, course } with the saved values, or { error }.
+export async function saveCourseFeesAction(input) {
   const user = await requireUser();
   if (!user.isAdmin) return { error: "Only Head Office can change courses and fees." };
-  const id = Number(field(formData, "id"));
-  const [course] = Number.isSafeInteger(id) ? await query("SELECT id, name FROM course WHERE id = ?", [id]) : [];
-  if (!course) return { error: "Course not found." };
-  const parsed = parseCourseForm((name) => formData.get(name));
-  if (parsed.error) return { error: parsed.error };
-  await updateCourse(id, parsed.values);
-  // The public course pages read the table on every request; refresh any cached copy.
-  revalidatePath("/courses", "layout");
-  return { saved: `${course.name} has been saved.`, at: Date.now() };
+  const id = Number(input?.id);
+  try {
+    const [course] = Number.isSafeInteger(id) ? await query("SELECT id, name FROM course WHERE id = ?", [id]) : [];
+    if (!course) return { error: "Course not found. Refresh the page and try again." };
+    const get = (name) => {
+      if (name === "active") return input?.active === true ? "on" : null;
+      const value = input?.[name];
+      return typeof value === "string" ? value : null;
+    };
+    const parsed = parseCourseForm(get);
+    if (parsed.error) return { error: parsed.error };
+    await updateCourse(id, parsed.values);
+    // The public course pages read the table on every request; refresh any cached copy.
+    revalidatePath("/courses", "layout");
+    revalidatePath("/branch-portal/courses");
+    const [saved] = await listCourses().then((all) => all.filter((c) => c.id === id));
+    return { ok: true, course: saved };
+  } catch (error) {
+    console.error(`Course ${id} not saved:`, error?.code ?? error?.message);
+    return { error: "Not saved: the database could not be reached. Please try again." };
+  }
 }

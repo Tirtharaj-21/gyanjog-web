@@ -3486,15 +3486,6 @@ textarea:focus {
   margin-left: auto;
   margin-right: auto;
 }
-.gallery-loading {
-  min-height: 430px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #1b2a41;
-  font-size: 15px;
-  font-weight: 600;
-}
 /* ==========================================
    ACCESSIBILITY
 ========================================== */

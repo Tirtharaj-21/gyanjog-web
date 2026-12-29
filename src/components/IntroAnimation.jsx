@@ -22,7 +22,7 @@ export default function IntroAnimation() {
       aria-label="Loading Gyanjog website"
     >
       <div className="intro-content">
-        <Image width={1439} height={1093} sizes="(max-width: 768px) 100vw, 1200px" priority
+        <Image width={1439} height={1093} sizes="(max-width: 600px) 160px, 240px" priority
           className="intro-logo"
           src="/assets/logo.webp"
           alt="Gyanjog Group"
