@@ -85,6 +85,15 @@ function NewPasswordFields() {
 
 export function StudentResetPasswordForm({ token }) {
   const [state, action, pending] = useActionState(studentResetPasswordAction, {});
+  // The link was used (e.g. in another tab) or ran out while the form was open.
+  if (state.expired) {
+    return (
+      <div className="bp-form">
+        <p className="bp-alert bp-alert-error" role="alert">{state.error}</p>
+        <Link href="/student-portal/forgot-password" className="btn btn-pink bp-submit">Request a new link</Link>
+      </div>
+    );
+  }
   return (
     <form action={action} className="bp-form">
       <Message state={state} />

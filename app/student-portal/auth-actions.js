@@ -52,8 +52,17 @@ export async function studentResetPasswordAction(_state, formData) {
   const password = String(formData.get("password") ?? "");
   const problem = passwordProblem(password, String(formData.get("confirm") ?? ""));
   if (problem) return { error: problem };
-  if (!(await resetStudentPassword(String(formData.get("token") ?? ""), password))) {
-    return { error: "This reset link is invalid, has already been used or has expired. Please request a new one." };
+  let saved;
+  try {
+    // The token is checked again here, on the server, and used up only if the password is saved.
+    saved = await resetStudentPassword(String(formData.get("token") ?? ""), password);
+  } catch (error) {
+    // Never log the token or the password.
+    console.error("Student password reset not saved:", error?.code ?? error?.name, error?.sqlMessage ?? "");
+    return { error: "Your new password could not be saved right now. Please try again in a few minutes." };
+  }
+  if (!saved) {
+    return { error: "This reset link is invalid or has expired. Please request a new link.", expired: true };
   }
   redirect(`${STUDENT_LOGIN_PATH}?reset=1`);
 }
