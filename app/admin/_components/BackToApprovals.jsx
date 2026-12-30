@@ -15,8 +15,8 @@ const read = () => {
 };
 const subscribe = () => () => {};
 
-// "‹ Approvals" on a student's page: back to the list as it was (same tab, search and filters).
+// "‹ Back" on a student's page: back to the approvals list as it was (same tab, search and filters).
 export default function BackToApprovals() {
   const href = useSyncExternalStore(subscribe, read, () => "/admin/approvals");
-  return <Link href={href} className="bp-link">‹ Approvals</Link>;
+  return <Link href={href} className="bp-link">‹ Back</Link>;
 }

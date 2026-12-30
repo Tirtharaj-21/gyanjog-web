@@ -4,8 +4,22 @@ import AuthCard from "@/app/branch-portal/_components/AuthCard";
 import { StudentLoginForm } from "@/app/student-portal/_components/StudentAuthForms";
 import { getCurrentStudent, SET_PASSWORD_PATH, STUDENT_HOME_PATH } from "@/lib/student/session";
 import { getStudentCourse } from "@/src/data/studentCourses";
+import { governmentCourseDetails } from "@/src/data/governmentCourseDetails";
+import { professionalCourseDetails } from "@/src/data/professionalCourseDetails";
 
 export const metadata = { title: "Student Login | Gyanjog Group" };
+
+// "‹ Back": the course page the student came from, found in the same lists as the course detail
+// routes (never built from the address bar), or the Courses page when there is no such course.
+function backHref(course) {
+  if (course && professionalCourseDetails.some((item) => item.slug === course.slug)) {
+    return `/courses/professional/${course.slug}`;
+  }
+  if (course && governmentCourseDetails.some((item) => item.slug === course.slug)) {
+    return `/courses/government/${course.slug}`;
+  }
+  return "/courses";
+}
 
 export default async function Page({ searchParams }) {
   const student = await getCurrentStudent();
@@ -14,7 +28,11 @@ export default async function Page({ searchParams }) {
   const course = getStudentCourse(typeof slug === "string" ? slug : "");
 
   return (
-    <AuthCard title="Student Login" intro="Sign in with your registered email ID to open your student dashboard.">
+    <AuthCard
+      title="Student Login"
+      intro="Sign in with your registered email ID to open your student dashboard."
+      back={{ href: backHref(course), label: "Back" }}
+    >
       {course && (
         <p className="sp-course-chip">
           <GraduationCap size={18} aria-hidden="true" />
