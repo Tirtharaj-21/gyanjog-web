@@ -7,6 +7,22 @@ const nextConfig = {
   // (?q=...). Leave those requests out of the development request log. Production does not log
   // requests itself.
   logging: { incomingRequests: { ignore: [/[?&]q=/] } },
+  // Basic security headers on every response. Other sites may not show these pages in a frame
+  // (clickjacking); the site's own YouTube frames are not affected. Vercel adds HSTS itself.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+        ],
+      },
+    ];
+  },
   experimental: {
     // Admission form uploads (up to three 1 MB files). Vercel's request limit is 4.5 MB.
     serverActions: { bodySizeLimit: "4mb" },
