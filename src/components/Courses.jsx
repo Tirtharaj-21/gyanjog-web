@@ -1,18 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { Reveal } from "./motion/Motion";
-import { courses } from "../data/siteData";
 import Heading from "./Heading";
 import CourseActions from "./CourseActions";
 
-const createSlug = (title) =>
-  title
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-function Courses() {
+// courses: the visible professional course cards (lib/portal/course-visibility.js); hidden
+// courses are left out on the server.
+function Courses({ courses = [] }) {
   return (
     <section className="section tint" id="professional-courses">
       <div className="wrap">
@@ -42,14 +36,14 @@ function Courses() {
                 <small>{c.mode}</small>
 
                 <Link
-                  to={`/courses/professional/${c.slug || createSlug(c.title)}`}
+                  to={`/courses/professional/${c.slug}`}
                 >
                   View Details
                   <ArrowUpRight size={15} />
                 </Link>
               </div>
 
-              <CourseActions slug={c.slug || createSlug(c.title)} title={c.title} />
+              <CourseActions slug={c.slug} title={c.title} />
             </Reveal>
           ))}
         </div>

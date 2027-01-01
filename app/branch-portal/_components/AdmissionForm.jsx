@@ -173,8 +173,11 @@ export default function AdmissionForm({ courses, branches, today, admission = nu
       <DocumentField name="signature" label="Signature" accept="image/jpeg,image/png" maxMb={2} signature
         hint="Sign on white paper and upload a clear photo. JPG or PNG, up to 2 MB." error={errors.signature}
         {...savedProps("signature")} />
-      <DocumentField name="payment_proof" label="Admission payment proof" accept="image/*,application/pdf"
-        hint="JPG, PNG or PDF, up to 1 MB." error={errors.payment_proof} {...savedProps("payment_proof")} />
+      {/* Required for every payment mode: for Cash, the signed cash bill is the proof. */}
+      <DocumentField name="payment_proof" label="Admission payment proof" accept="image/*,application/pdf" important
+        hint="Payment screenshot or bill; for Cash, a photo of the signed cash bill. JPG, PNG or PDF, up to 1 MB."
+        missing="Please upload the admission payment proof (payment screenshot or bill; for Cash, the signed cash bill)."
+        error={errors.payment_proof} {...savedProps("payment_proof")} />
 
       <div className="bp-wide bp-actions">
         <button className="btn btn-pink bp-submit" disabled={busy}>{busy ? "Saving…" : "Save & Preview"}</button>

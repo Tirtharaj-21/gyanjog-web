@@ -189,6 +189,8 @@ export async function submitAdmissionAction(_state, formData) {
     if (!Number(row.has_detail) || !row.id_proof_last4 || !row.path || !row.signature_path || !row.id_proof_path || !row.doa) {
       return { error: "Some details or documents are missing (photo, signature, ID proof or admission date). Press Edit and add them." };
     }
+    // The admission payment proof is required for every payment mode (for Cash: the cash bill).
+    if (!row.path3) return { error: "The admission payment proof is missing. Press Edit and upload it." };
     if (await findDuplicate(run, { phone: row.phone, course: row.course, excludeId: row.id })) return { error: DUPLICATE };
 
     const studentId = row.member_id || (await newStudentId(run, row.course, row.doa));

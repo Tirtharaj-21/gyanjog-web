@@ -1,71 +1,41 @@
 "use client";
 
 import { Link } from "@/lib/router-compat";
-import { GraduationCap, ArrowUpRight } from "lucide-react";
+import { LogIn } from "lucide-react";
 import Heading from "../components/Heading";
+import Govt from "../components/Govt";
+import Courses from "../components/Courses";
+import "@/styles/course-cta.css";
 
-export default function CoursesPage() {
+// government, professional: the visible course cards (app/courses/page.js reads them on the
+// server; hidden courses are never sent to the browser). A category with no visible course is
+// not shown.
+export default function CoursesPage({ government = [], professional = [] }) {
+  const none = government.length === 0 && professional.length === 0;
   return (
-    <main>
+    <main className="courses-subpage">
       <h1 className="seo-visually-hidden">Our Courses</h1>
-<section className="section courses-page">
+      <section className="section courses-intro">
         <div className="wrap">
-          <div className="wrap">
-            <Heading
-              title="Explore Our Courses"
-              desc="Choose the right learning path to develop your knowledge, skills and professional career."
-            />
-          </div>
-
-          <div className="course-category-grid">
-            <Link
-              to="/courses/government"
-              className="course-category-card government-card"
-            >
-              <div className="category-icon">
-                <GraduationCap size={36} />
-              </div>
-
-              <span className="category-label">Government Programmes</span>
-
-              <h2>Government Courses</h2>
-
-              <p>
-                Explore government-recognised training programmes and
-                professional qualifications.
-              </p>
-
-              <span className="category-link">
-                Explore Government Courses
-                <ArrowUpRight size={18} />
-              </span>
+          <Heading
+            title="Explore Our Courses"
+            desc={
+              none
+                ? "Course details are not available right now. Please call or WhatsApp us on +91-6289062507."
+                : "Choose the right learning path to develop your knowledge, skills and professional career."
+            }
+          />
+          {/* Students of every course, including courses no longer listed here, sign in here. */}
+          {/* <div className="course-cta courses-login">
+            <Link to="/student-portal/login" className="course-cta-login">
+              <LogIn size={16} aria-hidden="true" />
+              Existing Student Login
             </Link>
-
-            {/* <Link
-              to="/courses/professional"
-              className="course-category-card professional-card"
-            >
-              <div className="category-icon">
-                <BookOpen size={36} />
-              </div> */}
-
-            {/* <span className="category-label">Gyanjog Programmes</span>
-
-              <h2>Professional Courses</h2>
-
-              <p>
-                Discover Gyanjog's professional courses in psychology,
-                counselling, NLP and personal development.
-              </p>
-
-              <span className="category-link">
-                Explore Professional Courses
-                <ArrowUpRight size={18} />
-              </span> */}
-            {/* {/* </Link> */}
-          </div>
+          </div> */}
         </div>
       </section>
+      {government.length > 0 && <Govt courses={government} />}
+      {professional.length > 0 && <Courses courses={professional} />}
     </main>
   );
 }

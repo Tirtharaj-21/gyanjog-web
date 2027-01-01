@@ -1,17 +1,12 @@
 import { Link } from "@/lib/router-compat";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 import { Reveal } from "./motion/Motion";
-import { govtCourses } from "../data/siteData";
 import Heading from "./Heading";
 import CourseActions from "./CourseActions";
 
-function createSlug(title) {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-function Govt() {
+// courses: the visible government course cards (lib/portal/course-visibility.js); hidden courses
+// are left out on the server.
+function Govt({ courses = [] }) {
   return (
     <section className="section" id="govt-courses">
       <div className="wrap">
@@ -20,10 +15,10 @@ function Govt() {
           // desc="Programmes certified by Genius Mind Brain Development Academy, with field exposure at our associate schools."
         />
         <div className="govt-grid">
-          {govtCourses.map((c, i) => (
+          {courses.map((c, i) => (
             <Reveal as="article" key={c.title} delay={(i % 2) * 100} data-glow>
               <Link
-                to={`/courses/government/${createSlug(c.title)}`}
+                to={`/courses/government/${c.slug}`}
                 className="govt-card-link"
               >
                 <span className="pill">{c.tag}</span>
@@ -39,7 +34,7 @@ function Govt() {
                   <small>{c.meta}</small>
                   <div className="course-actions">
                     {/* <Link
-                    to={`/courses/government/${createSlug(c.title)}`}
+                    to={`/courses/government/${c.slug}`}
                     className="course-details-link"
                   >
                     View Details <ArrowUpRight size={14} />
@@ -55,7 +50,7 @@ function Govt() {
                 </div>
               </Link>
               {/* Outside the card link, so the buttons are not links inside a link. */}
-              <CourseActions slug={createSlug(c.title)} title={c.title} />
+              <CourseActions slug={c.slug} title={c.title} />
             </Reveal>
           ))}
         </div>

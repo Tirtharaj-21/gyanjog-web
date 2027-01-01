@@ -1,6 +1,8 @@
 import CoursesPage from "@/src/legacy-pages/CoursesPage";
 import JsonLd from "@/components/JsonLd";
 import { createMetadata, pageSchema } from "@/lib/seo";
+import { connection } from "next/server";
+import { visibleCourseCards } from "@/lib/portal/course-visibility";
 
 export const metadata = createMetadata({
   title: "Our Courses | Gyanjog Group",
@@ -19,11 +21,14 @@ const schema = pageSchema({
     { name: "Courses", path: "/courses" },
   ],
 });
-export default function Page() {
+export default async function Page() {
+  // Only the courses shown in Courses & Fees (course.active), read on every request.
+  await connection();
+  const { government, professional } = await visibleCourseCards();
   return (
     <>
       <JsonLd data={schema} />
-      <CoursesPage />
+      <CoursesPage government={government} professional={professional} />
     </>
   );
 }

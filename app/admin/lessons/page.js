@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
+import { activeCourses } from "@/lib/portal/course-fees";
 import { requireUser } from "@/lib/portal/session";
 import { lessonCategories } from "@/src/data/lessonVideos";
 import LessonAccess from "@/app/admin/lessons/LessonAccess";
+import { sameCourseNames } from "@/src/data/studentCourses";
 import "@/styles/lesson-access.css";
 
 export const metadata = { title: "Lesson Access | Gyanjog Head Office" };
@@ -13,11 +15,17 @@ export default async function Page() {
   const user = await requireUser();
   if (!user.isAdmin) notFound();
   const [courses, rows] = await Promise.all([
-    query("SELECT name, type, active FROM course ORDER BY type DESC, id"),
+    // Only active courses are listed (Courses & Fees). Saved access of inactive courses stays in
+    // lesson_access untouched, and their students keep it (lib/student/data.js).
+    activeCourses(),
     query("SELECT course, category_slug FROM lesson_access"),
   ]);
   const every = rows.some((row) => row.course === "*" && row.category_slug === "*");
-  const of = (course) => rows.filter((row) => row.course === course).map((row) => row.category_slug);
+  // Rows saved under the old name of a renamed course belong to the same course.
+  const of = (course) => {
+    const names = sameCourseNames(course);
+    return [...new Set(rows.filter((row) => names.includes(row.course)).map((row) => row.category_slug))];
+  };
 
   return (
     <>
@@ -31,7 +39,7 @@ export default async function Page() {
           return {
             name: course.name,
             mode: course.type === "nsdc" ? "Offline" : "Online",
-            active: Boolean(course.active),
+            active: course.active,
             all: chosen.includes("*"),
             chosen: chosen.filter((slug) => slug !== "*"),
           };

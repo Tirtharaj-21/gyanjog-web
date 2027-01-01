@@ -6,12 +6,16 @@ import { getCurrentStudent, SET_PASSWORD_PATH, STUDENT_HOME_PATH } from "@/lib/s
 import { getStudentCourse } from "@/src/data/studentCourses";
 import { governmentCourseDetails } from "@/src/data/governmentCourseDetails";
 import { professionalCourseDetails } from "@/src/data/professionalCourseDetails";
+import { isCourseVisible } from "@/lib/portal/course-visibility";
 
 export const metadata = { title: "Student Login | Gyanjog Group" };
 
 // "‹ Back": the course page the student came from, found in the same lists as the course detail
-// routes (never built from the address bar), or the Courses page when there is no such course.
-function backHref(course) {
+// routes (never built from the address bar), or the Courses page when there is no such course or
+// the course is hidden (Courses & Fees). The chosen course is still shown and kept for sign-in, so
+// old ?course= links of hidden courses keep working for their students.
+async function backHref(course) {
+  if (!course || !(await isCourseVisible(course.slug))) return "/courses";
   if (course && professionalCourseDetails.some((item) => item.slug === course.slug)) {
     return `/courses/professional/${course.slug}`;
   }
@@ -31,7 +35,7 @@ export default async function Page({ searchParams }) {
     <AuthCard
       title="Student Login"
       intro="Sign in with your registered email ID to open your student dashboard."
-      back={{ href: backHref(course), label: "Back" }}
+      back={{ href: await backHref(course), label: "Back" }}
     >
       {course && (
         <p className="sp-course-chip">

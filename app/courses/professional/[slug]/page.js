@@ -3,7 +3,9 @@ import JsonLd from "@/components/JsonLd";
 import { professionalCourseDetails } from "@/src/data/professionalCourseDetails";
 import { createMetadata, pageSchema } from "@/lib/seo";
 import { connection } from "next/server";
+import { redirect } from "next/navigation";
 import { liveCourseInfo } from "@/lib/portal/public-course";
+import { isCourseVisible, visibleCourseLinks } from "@/lib/portal/course-visibility";
 
 export function generateStaticParams() {
   return professionalCourseDetails.map(({ slug }) => ({ slug }));
@@ -28,6 +30,8 @@ export default async function Page({ params }) {
   const course = professionalCourseDetails.find((item) => item.slug === slug);
   // Duration and fee come from the course table on every request (Courses & Fees).
   await connection();
+  // A hidden course (Courses & Fees) is not shown; the proxy normally redirects before this.
+  if (!course || !(await isCourseVisible(slug))) redirect("/courses");
   const live = course ? await liveCourseInfo(slug) : null;
   const title = course
     ? `${course.title} | Gyanjog Group`
@@ -42,7 +46,6 @@ export default async function Page({ params }) {
       breadcrumbs: [
         { name: "Home", path: "/" },
         { name: "Courses", path: "/courses" },
-        { name: "Professional Courses", path: "/courses/professional" },
         ...(course
           ? [{ name: course.title, path: `/courses/professional/${slug}` }]
           : []),
@@ -68,7 +71,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={schema} />
-      <ProfessionalCourseDetailsPage live={live} />
+      <ProfessionalCourseDetailsPage live={live} enquiryCourses={(await visibleCourseLinks()).map(({ slug, title }) => ({ slug, title }))} />
     </>
   );
 }

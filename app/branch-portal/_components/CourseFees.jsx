@@ -14,7 +14,9 @@ const FILTERS = [
 // Cards that are filtered out stay mounted (only hidden), so typed values are never lost.
 export default function CourseFees({ courses }) {
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("all");
+  // Hidden (inactive) courses are listed only under "Inactive" or "All", where Head Office can
+  // show one again.
+  const [filter, setFilter] = useState("active");
   // Each card reports its saved "active" value, so the filter follows a save without a reload.
   const [active, setActive] = useState(() => Object.fromEntries(courses.map((c) => [c.id, c.active])));
 

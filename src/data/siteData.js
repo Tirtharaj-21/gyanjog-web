@@ -99,11 +99,14 @@ export const govtCourses = [
       "Conscious Parenting",
     ],
     meta: "3 Months · 10 Classes · Weekly Saturday Class",
+    slug: "certified-child-counselor-certified-course",
   },
 
   {
-    tag: "Clinical Competency · 1 Year",
-    title: "Psychological Counselor and Therapist(PG Diploma)",
+    tag: "Clinical Competency · 6 Months",
+    title: "Psychological Counselor and Therapist (NLP 6 Month)",
+    // Slug kept from the course's earlier name, so old links keep working.
+    slug: "psychological-counselor-and-therapist-pg-diploma",
     sub: "Professional Therapeutic Qualification",
     desc: "Advanced learning for individuals seeking competency in psychological assessment, counselling approaches, and supervised practical work.",
     points: [
@@ -114,8 +117,9 @@ export const govtCourses = [
     meta: "Classroom & Live Online · Any Graduate",
   },
   {
-    tag: "Special Education Track · 1 Year",
-    title: "Counselor and Special Child Therapist(Diploma course)",
+    tag: "Special Education Track · 6 Months",
+    title: "Counselor and Special Child Therapist (Diploma 6 Month)",
+    slug: "counselor-and-special-child-therapist-diploma-course",
     sub: "Developmental & Inclusive Framework",
     desc: "Specialization in inclusive pedagogy, emotional guidance, and supportive approaches for children with diverse developmental needs.",
     points: [
@@ -128,6 +132,7 @@ export const govtCourses = [
   {
     tag: "Vocational Guidance · 2 Months",
     title: "Certified Career Counselor",
+    slug: "certified-career-counselor",
     sub: "Assessment & Career Guidance",
     desc: "Training to understand aptitude profiles, interpret interest inventories, and formulate practical career roadmaps.",
     points: [
@@ -373,6 +378,15 @@ export const branches = [
     phones: ["8597226566"],
     branchCode: "GYAN/WB/580",
     image: "/branches/bongaon.webp",
+  },
+  {
+    slug: "budge-budge",
+    name: "Budge Budge",
+    head: "Anushree Pailan Pal",
+    address:
+      "Ramnagar, Khagramuri, Bishnupur-II, South 24 Parganas, West Bengal, PIN - 700140",
+    branchCode: "GYAN/WB/581",
+    image: "/branches/budge-budge.webp",
   },
 ];
 

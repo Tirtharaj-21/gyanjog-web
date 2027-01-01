@@ -20,7 +20,8 @@ import Contact from "../components/Contact";
 import { professionalCourseDetails } from "../data/professionalCourseDetails";
 
 // live: duration and fee from the course table (app/courses/professional/[slug]/page.js).
-export default function ProfessionalCourseDetailsPage({ live = null }) {
+// enquiryCourses: the courses the enquiry form offers (only the visible ones).
+export default function ProfessionalCourseDetailsPage({ live = null, enquiryCourses = [] }) {
   const { slug } = useParams();
 
   const course = professionalCourseDetails.find((item) => item.slug === slug);
@@ -30,9 +31,9 @@ export default function ProfessionalCourseDetailsPage({ live = null }) {
       <main className="prof-details-page">
         <div className="prof-details-container">
           <h1>Course Not Found</h1>
-          <Link to="/courses/professional">
+          <Link to="/courses">
             <ArrowLeft size={17} />
-            Back to Professional Courses
+            Back to Courses
           </Link>
         </div>
       </main>
@@ -64,9 +65,9 @@ export default function ProfessionalCourseDetailsPage({ live = null }) {
       <section className="prof-hero">
         <div className="prof-details-container">
           <div className="prof-hero-top">
-            <Link to="/courses/professional" className="back-link">
+            <Link to="/courses" className="back-link">
               <ArrowLeft size={18} />
-              Back to Professional Courses
+              Back to Courses
             </Link>
 
             <span className="prof-eyebrow">Professional Programme</span>
@@ -285,14 +286,14 @@ export default function ProfessionalCourseDetailsPage({ live = null }) {
         </section>
 
         <div className="prof-bottom-back">
-          <Link to="/courses/professional">
+          <Link to="/courses">
             <ArrowLeft size={17} />
-            Explore Other Professional Courses
+            Explore Other Courses
           </Link>
         </div>
       </div>
 
-      <Contact />
+      <Contact courses={enquiryCourses} />
     </main>
   );
 }

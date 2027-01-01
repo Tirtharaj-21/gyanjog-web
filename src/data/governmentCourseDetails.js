@@ -142,9 +142,9 @@ export const governmentCourseDetails = [
 
   {
     slug: "psychological-counselor-and-therapist-pg-diploma",
-    title: "Psychological Counselor and Therapist",
+    title: "Psychological Counselor and Therapist (NLP 6 Month)",
     institute: "Gyanjog",
-    duration: "12 Months",
+    duration: "6 Months",
     courseMode: "Online / Offline (Hybrid Available)",
     language: "Bengali and English",
 
@@ -269,9 +269,9 @@ export const governmentCourseDetails = [
 
   {
     slug: "counselor-and-special-child-therapist-diploma-course",
-    title: "Counselor and Special Child Therapist",
+    title: "Counselor and Special Child Therapist (Diploma 6 Month)",
     institute: "Gyanjog",
-    duration: "1 Year",
+    duration: "6 Months",
     courseMode: "Course Module Structure",
 
     courseObjectives: [

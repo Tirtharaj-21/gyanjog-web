@@ -2,6 +2,7 @@ import { Fraunces, Hind_Siliguri } from "next/font/google";
 import SiteShell from "@/components/layout/SiteShell";
 import JsonLd from "@/components/JsonLd";
 import { siteConfig } from "@/constants/siteConfig";
+import { visibleCourseLinks } from "@/lib/portal/course-visibility";
 import "@/styles/global.css";
 import "@/styles/animations.css";
 import "@/styles/responsive-fix.css";
@@ -35,12 +36,15 @@ const organizationSchema = [
   { "@context": "https://schema.org", "@type": "WebSite", name: siteConfig.name, url: siteConfig.url, publisher: { "@type": "EducationalOrganization", name: siteConfig.legalName } },
 ];
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // The footer's course links: only courses shown in Courses & Fees. Read when a page is built;
+  // saving a course in Courses & Fees rebuilds the pages (revalidatePath in portal-actions.js).
+  const footerCourses = (await visibleCourseLinks()).map(({ title, href }) => ({ title, href }));
   return (
     <html lang="en" className={`${fraunces.variable} ${hindSiliguri.variable}`}>
       <body>
         <JsonLd data={organizationSchema} />
-        <SiteShell>{children}</SiteShell>
+        <SiteShell footerCourses={footerCourses}>{children}</SiteShell>
       </body>
     </html>
   );

@@ -5,10 +5,11 @@ import {
   FaYoutube,
   FaWhatsapp,
 } from "react-icons/fa";
-import { courses } from "../data/siteData";
 import { img } from "../data/constants";
 
-function Footer() {
+// courses: [{ title, href }] of the courses shown on the website, read on the server by the root
+// layout (app/layout.js); hidden courses are left out.
+function Footer({ courses = [] }) {
   return (
     <footer className="footer">
       <div className="footer-watermark">GYANJOG</div>
@@ -77,7 +78,7 @@ function Footer() {
             <h4>Featured Courses</h4>
 
             {courses.slice(0, 5).map((course) => (
-              <a key={course.title} href="#courses">
+              <a key={course.href} href={course.href}>
                 {course.title}
               </a>
             ))}

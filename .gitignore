@@ -10,3 +10,5 @@ build/
 .portal-uploads/
 # The admission form master copy has a real signature and stamp: never in git (the repo is public).
 private/enrolment-form/*.pdf
+# The chairman's signature for the money receipts is real: never in git either.
+private/receipt/

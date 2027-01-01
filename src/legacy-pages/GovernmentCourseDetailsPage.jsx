@@ -32,9 +32,9 @@ function GovernmentCourseDetailsPage({ live = null }) {
             <h1>Course Not Found</h1>
             <p>Sorry, the course you are looking for is not available.</p>
 
-            <Link to="/courses/government" className="govt-primary-btn">
+            <Link to="/courses" className="govt-primary-btn">
               <ArrowLeft size={17} />
-              Back to Government Courses
+              Back to Courses
             </Link>
           </div>
         </div>
@@ -54,9 +54,9 @@ function GovernmentCourseDetailsPage({ live = null }) {
       <section className="govt-details-hero">
         <div className="govt-details-container">
           <div className="govt-hero-top">
-            <Link to="/courses/government" className="back-link">
+            <Link to="/courses" className="back-link">
               <ArrowLeft size={18} />
-              Back to Government Courses
+              Back to Courses
             </Link>
 
             <span className="govt-details-eyebrow">
@@ -325,9 +325,9 @@ function GovernmentCourseDetailsPage({ live = null }) {
         </section>
 
         <div className="govt-bottom-back">
-          <Link to="/courses/government">
+          <Link to="/courses">
             <ArrowLeft size={16} />
-            Explore All Government Courses
+            Explore All Courses
           </Link>
         </div>
       </div>

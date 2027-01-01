@@ -4,9 +4,8 @@ function Trust() {
   const items = [
     "NITI Aayog, Government of India",
     "Ministry of Corporate Affairs",
-    "Govt. of West Bengal and NCT Delhi",
+    "Govt. of West Bengal",
     "NSDC skill network",
-    "Glocal University and UGC standards",
   ];
   return <Marquee items={items} />;
 }

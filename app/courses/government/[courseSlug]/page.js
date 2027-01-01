@@ -3,7 +3,9 @@ import JsonLd from "@/components/JsonLd";
 import { governmentCourseDetails } from "@/src/data/governmentCourseDetails";
 import { createMetadata, pageSchema } from "@/lib/seo";
 import { connection } from "next/server";
+import { redirect } from "next/navigation";
 import { liveCourseInfo } from "@/lib/portal/public-course";
+import { isCourseVisible } from "@/lib/portal/course-visibility";
 
 export function generateStaticParams() {
   return governmentCourseDetails.map(({ slug }) => ({ courseSlug: slug }));
@@ -34,6 +36,8 @@ export default async function Page({ params }) {
   // Duration and fees come from the course table on every request, so a change in
   // Courses & Fees shows at once.
   await connection();
+  // A hidden course (Courses & Fees) is not shown; the proxy normally redirects before this.
+  if (!course || !(await isCourseVisible(courseSlug))) redirect("/courses");
   const live = course
     ? await liveCourseInfo(courseSlug, { bookingAmount: course.feeStructure?.bookingAmount })
     : null;
@@ -51,7 +55,6 @@ export default async function Page({ params }) {
       breadcrumbs: [
         { name: "Home", path: "/" },
         { name: "Courses", path: "/courses" },
-        { name: "Government Courses", path: "/courses/government" },
         ...(course
           ? [{ name: course.title, path: `/courses/government/${courseSlug}` }]
           : []),

@@ -1,13 +1,12 @@
 "use client";
 
 import Govt from "../components/Govt";
-import Contact from "../components/Contact";
 
-export default function GovernmentCoursesPage() {
+export default function GovernmentCoursesPage({ courses }) {
   return (
     <main className="courses-subpage">
       <h1 className="seo-visually-hidden">Government Courses</h1>
-<Govt />
+<Govt courses={courses} />
     </main>
   );
 }

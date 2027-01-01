@@ -1671,8 +1671,9 @@ html, body, #root { overflow-x: clip !important; overflow-y: visible; }
   margin: 0;
   font-family: var(--ff, inherit);
   font-weight: 800;
-  font-size: clamp(18px, 2.6vw, 30px);          /* fallback */
-  font-size: clamp(18px, 2.6cqw, 30px);
+  /* Sized to the space beside the logos, so the name stays on one line on desktop and tablet. */
+  font-size: clamp(20px, 2.1vw, 34px);          /* fallback */
+  font-size: clamp(20px, 3.4cqw, 34px);
   line-height: 1.25;
   letter-spacing: 0.2px;
   color: var(--brand-title);
@@ -1757,7 +1758,7 @@ header.header .links a:not(.btn)::after { display: none; }
   header.header .brand-logos { gap: 6px; }
   header.header .brand-logos img { width: 42px; height: 40px; }
   header.header .brand-logos img[alt="NSDC"] { width: 62px; }
-  header.header .institute-name { font-size: 13px; }
+  header.header .institute-name { font-size: clamp(15px, 2.6vw, 20px); }
   header.header .institute-tagline { display: none; }
 
   header.header .links a:not(.btn) { min-height: 48px; }
@@ -2186,8 +2187,9 @@ header.header .brand-bar .logo-divider { height: calc(var(--logo-h) * 0.75); }
     width: 100%;
   }
 
+  /* Phones: larger and allowed to wrap onto two lines (Header.jsx measures the real header height). */
   header.header .brand-bar .institute-name {
-    font-size: 13px;
+    font-size: clamp(15px, 4.2vw, 20px);
     line-height: 1.3;
   }
 }

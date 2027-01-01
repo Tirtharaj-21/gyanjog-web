@@ -51,12 +51,14 @@ export function QpField() {
 // kind: upload kind (see lib/portal/documents.js); signature: shows the cleaned signature,
 // as it will be printed. saved: the file already saved when editing ({ url, image }); it is shown
 // until a new file is chosen, and kept if none is.
-export function DocumentField({ name, label, hint, accept, required, maxMb = 1, error, signature = false, saved, wide }) {
+// important: a red * after the label. missing: the browser's message when no file is chosen.
+export function DocumentField({ name, label, hint, accept, required, maxMb = 1, error, signature = false, saved, wide, important = false, missing }) {
   const [preview, setPreview] = useState(null);
 
   useEffect(() => () => preview?.url && URL.revokeObjectURL(preview.url), [preview]);
 
   const onChange = async (event) => {
+    event.target.setCustomValidity("");
     const file = event.target.files?.[0];
     if (!file) return setPreview(null);
     if (!file.type.startsWith("image/")) return setPreview({ name: file.name });
@@ -66,8 +68,11 @@ export function DocumentField({ name, label, hint, accept, required, maxMb = 1, 
 
   return (
     <label className={wide ? "bp-wide" : undefined}>
-      {label}
+      {important
+        ? <span>{label} <span className="bp-field-error" aria-hidden="true">*</span></span>
+        : label}
       <input name={name} type="file" accept={accept} required={required} onChange={onChange}
+        onInvalid={missing ? (event) => event.target.setCustomValidity(missing) : undefined}
         data-kind={name} data-label={label} data-max-bytes={maxMb * MB} aria-invalid={error ? true : undefined} />
       {hint && <small className="bp-muted">{hint}</small>}
       {saved && !preview && (

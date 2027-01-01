@@ -7,7 +7,8 @@ import IntroAnimation from "@/src/components/IntroAnimation";
 import ScrollToTop from "@/src/components/ScrollToTop";
 import { Progress, useGlow } from "@/src/components/motion/Motion";
 
-export default function SiteShell({ children }) {
+// footerCourses: the visible courses for the footer (app/layout.js).
+export default function SiteShell({ children, footerCourses }) {
   useGlow();
   return (
     <>
@@ -16,7 +17,7 @@ export default function SiteShell({ children }) {
       <Progress />
       <Header />
       {children}
-      <Footer />
+      <Footer courses={footerCourses} />
       <a className="wa" href="https://wa.me/916289062507" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
         <MessageCircle />
       </a>

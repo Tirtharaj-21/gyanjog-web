@@ -1,6 +1,8 @@
 import ContactPage from "@/src/legacy-pages/ContactPage";
 import JsonLd from "@/components/JsonLd";
 import { createMetadata, pageSchema } from "@/lib/seo";
+import { connection } from "next/server";
+import { visibleCourseLinks } from "@/lib/portal/course-visibility";
 
 export const metadata = createMetadata({
   title: "Contact Us | Gyanjog Group",
@@ -18,11 +20,15 @@ const schema = pageSchema({
     { name: "Contact", path: "/contact" },
   ],
 });
-export default function Page() {
+export default async function Page() {
+  // The enquiry form lists only the courses shown on the website (Courses & Fees), read on
+  // every request.
+  await connection();
+  const courses = (await visibleCourseLinks()).map(({ slug, title }) => ({ slug, title }));
   return (
     <>
       <JsonLd data={schema} />
-      <ContactPage />
+      <ContactPage courses={courses} />
     </>
   );
 }

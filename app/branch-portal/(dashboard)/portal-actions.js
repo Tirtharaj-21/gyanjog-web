@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { forgetVisibleCourses } from "@/lib/portal/course-visibility";
 import { redirect } from "next/navigation";
 import { query, transaction } from "@/lib/db";
 import { commissionFor, field, isoDate, latin1, todayIst } from "@/lib/portal/enrolment";
@@ -133,8 +134,10 @@ export async function saveCourseFeesAction(input) {
     const parsed = parseCourseForm(get);
     if (parsed.error) return { error: parsed.error };
     await updateCourse(id, parsed.values);
-    // The public course pages read the table on every request; refresh any cached copy.
-    revalidatePath("/courses", "layout");
+    // The public course pages read the table on every request; the footer's course links are part
+    // of every page, so every page is refreshed (a course shown or hidden changes them).
+    forgetVisibleCourses();
+    revalidatePath("/", "layout");
     revalidatePath("/branch-portal/courses");
     const [saved] = await listCourses().then((all) => all.filter((c) => c.id === id));
     return { ok: true, course: saved };

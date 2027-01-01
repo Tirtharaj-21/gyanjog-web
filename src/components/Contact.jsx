@@ -11,19 +11,17 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-import { courses, govtCourses } from "../data/siteData";
-import { courseSlug } from "../data/studentCourses";
 import { submitEnquiry } from "@/lib/enquiry-actions";
 import "@/styles/course-cta.css";
 
-const ALL_COURSES = [...courses, ...govtCourses];
 const noSubscription = () => () => {};
 
-// Course title for a ?course=<slug> address, as used by the Course Enquiry buttons.
-const courseFromSlug = (slug) =>
-  ALL_COURSES.find((c) => (c.slug || courseSlug(c.title)) === slug)?.title ?? "";
+// courses: [{ slug, title }] of the courses shown on the website (the server leaves out hidden
+// ones, lib/portal/course-visibility.js), for the Course of Interest list.
+function Contact({ courses = [] }) {
+  // Course title for a ?course=<slug> address, as used by the Course Enquiry buttons.
+  const courseFromSlug = (slug) => courses.find((c) => c.slug === slug)?.title ?? "";
 
-function Contact() {
   const [sent, setSent] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
@@ -258,7 +256,7 @@ function Contact() {
                   <select name="course" value={course} onChange={up}>
                     <option value="">Choose a course</option>
 
-                    {ALL_COURSES.map((c) => (
+                    {courses.map((c) => (
                       <option key={c.title} value={c.title}>
                         {c.title}
                       </option>
