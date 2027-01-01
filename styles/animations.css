@@ -1148,45 +1148,6 @@
   background: linear-gradient(90deg, #12458f, #ffffff);
 }
 
-@media (max-width: 900px) {
-  .mission-banner {
-     /* background-position: center top;
-    background-size: auto 380px; */
-    background-position: top center;
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-  }
-
-  .mission-overlay {
-    /* display: block;
-    min-height: 0;
-    padding-top: 280px;
-    background: linear-gradient(180deg,
-      transparent 220px,
-      #12458f 370px); */
-       display: block;
-    min-height: 0;
-    padding-top: 56.25vw;
-    background: linear-gradient(
-      180deg,
-      transparent 0,
-      #12458f 56.25vw
-    );
-  }
-
-  .mission-overlay .mission-content {
-    /* width: auto;
-    max-width: none;
-    margin: 0;
-    padding: 40px 20px;
-  } */
-   width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 40px 24px 50px;
-}
-}
-
 .mission-content {
   max-width: 900px;
   padding-top: 150px;
@@ -1229,121 +1190,86 @@
   background: linear-gradient(90deg, var(--pink), var(--gold));
 }
 
-@media (max-width: 700px) {
-  .mission-banner {
-    /* min-height: 460px;
-     */
-     min-height: 0;
-    background-position: center;
-  }
+/* =========================================
+   HOMEPAGE MISSION BANNER: PHONES AND TABLETS
+   Above 1100px the desktop layout above applies unchanged (photo on the left, text on the right
+   over a gradient).
+========================================= */
 
+/* Tablets: text over the photo on the left, on a dark-to-clear gradient, so the audience on the
+   right stays visible. The text box ends at 61% of the width, where the gradient is still at least
+   82% opaque (white text stays above 4.5:1 contrast on any part of the photo). */
+@media (min-width: 768px) and (max-width: 1100px) {
   .mission-overlay {
-    min-height: 460px;
-    background: rgba(13, 53, 112, 0.82);
-  }
-
-  .mission-content {
-    padding-top: 130px;
-    padding-bottom: 55px;
-  }
-
-  .mission-content p {
-    line-height: 1.75;
-  }
-}
-/* MOBILE */
-@media (max-width: 600px) {
-  .mission-banner {
-    background-size: 100% auto;
-    background-position: top center;
-  }
-
-  .mission-overlay {
-    padding-top: 56.25vw;
+    min-height: clamp(540px, 60vw, 600px);
+    justify-content: flex-start;
+    background: linear-gradient(90deg,
+      rgba(13, 53, 112, 0.94) 0%,
+      rgba(13, 53, 112, 0.9) 58%,
+      rgba(18, 69, 143, 0.55) 72%,
+      rgba(18, 69, 143, 0.15) 86%,
+      rgba(18, 69, 143, 0) 100%);
   }
 
   .mission-overlay .mission-content {
-    padding: 30px 20px 40px;
-  }
-
-  .mission-content .actions {
-    flex-direction: column;
-  }
-
-  .mission-content .actions .btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* =========================================
-   QA FIX 03: ACTUAL HOMEPAGE BANNER
-========================================= */
-
-/* Tablet */
-@media (max-width: 1000px) {
-  .mission-banner {
-    background-position: center center;
-  }
-
-  .mission-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(13, 53, 112, 0.94) 0%,
-      rgba(18, 69, 143, 0.88) 65%,
-      rgba(18, 69, 143, 0.72) 100%
-    );
-  }
-
-  .mission-content {
-    max-width: 760px;
+    width: 56%;
+    max-width: 600px;
+    margin: 0 0 0 5%;
+    padding: 56px 0;
   }
 
   .mission-content h2 {
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(2rem, 4.2vw, 2.9rem);
   }
 }
 
-/* Mobile */
-@media (max-width: 700px) {
+/* Phones: the photo on its own at the top (its lower part, where the speaker and audience are,
+   full width and untinted), a short fade into the brand blue, then the text and buttons on solid
+   blue below. --hero-photo is the height of the photo area; the photo (4:3, so 75vw tall at full
+   width) is moved up so that its bottom edge meets the text. */
+@media (max-width: 767px) {
   .mission-banner {
-    min-height: 0;
-    background-position: center center;
+    --hero-photo: 66vw;
+    background-size: 100% auto;
+    background-position: center calc(var(--hero-photo) - 75vw);
   }
 
   .mission-overlay {
+    display: block;
     min-height: 0;
-    padding: 110px 0 55px;
-    background: rgba(13, 53, 112, 0.86);
+    padding: var(--hero-photo) 0 0;
+    background: linear-gradient(180deg,
+      rgba(18, 69, 143, 0) calc(var(--hero-photo) - 48px),
+      #12458f var(--hero-photo));
   }
 
-  .mission-content {
-    width: min(100% - 36px, 560px);
-    max-width: 560px;
-    padding: 0;
+  .mission-overlay .mission-content {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 28px 20px 44px;
   }
 
   .mission-label {
+    margin-bottom: 12px;
     font-size: 11px;
     letter-spacing: 2.5px;
-    margin-bottom: 14px;
   }
 
   .mission-content h2 {
-    font-size: clamp(1.9rem, 7vw, 2.6rem);
+    margin: 8px 0 16px;
+    font-size: clamp(1.75rem, 7.4vw, 2.4rem);
     line-height: 1.16;
-    margin-bottom: 18px;
     overflow-wrap: break-word;
   }
 
   .mission-content p {
+    margin-bottom: 24px;
     font-size: 0.98rem;
     line-height: 1.7;
-    margin-bottom: 22px;
   }
 
   .mission-content .actions {
-    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
@@ -1354,8 +1280,8 @@
     min-height: 48px;
     box-sizing: border-box;
     justify-content: center;
+    padding: 12px 16px;
     text-align: center;
-    padding: 13px 16px;
     white-space: normal;
   }
 
@@ -1364,19 +1290,10 @@
   }
 }
 
-/* Small mobile */
+/* Small phones */
 @media (max-width: 380px) {
-  .mission-overlay {
-    padding-top: 100px;
-    padding-bottom: 42px;
-  }
-
-  .mission-content {
-    width: calc(100% - 28px);
-  }
-
   .mission-content h2 {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 
   .mission-content p {
@@ -1384,8 +1301,8 @@
   }
 
   .mission-content .actions .btn {
-    font-size: 0.9rem;
     padding-inline: 12px;
+    font-size: 0.92rem;
   }
 }
 

@@ -69,20 +69,7 @@ h1, h2, h3, p, strong, small, blockquote, figcaption {
 /* 5. Hero */
 .facts { flex-wrap: wrap; }
 
-/* 6. Mission banner (your screenshot) */
-@media (max-width: 700px) {
-  .mission-overlay {
-    display: block;
-    min-height: 0;
-    padding: 70px 0 50px;
-  }
-  .mission-content {
-    width: calc(100% - 32px);
-    max-width: none;
-    margin-inline: auto;
-    padding: 0;
-  }
-}
+/* 6. Mission banner: phones and tablets are styled in animations.css. */
 
 /* 7. Top spacing. The header is fixed and its height is reserved by body padding
    (animations.css); the pages' own top spacing is --page-top (global.css). */

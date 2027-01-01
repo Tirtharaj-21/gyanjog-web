@@ -87,7 +87,7 @@ export const courses = [
 
 export const govtCourses = [
   {
-    tag: "Govt. Recognised · 3 Months",
+    // tag: "Govt. Recognised · 3 Months",
     title: "Certified Child Counselor(Certified course )",
     // sub: "Genius Mind Brain Development Academy",
     desc: "A child counselling programme covering child psychology, emotional development, behavioural adjustment, positive discipline, parenting and practical counselling techniques.",
@@ -103,7 +103,7 @@ export const govtCourses = [
   },
 
   {
-    tag: "Clinical Competency · 6 Months",
+    // tag: "Clinical Competency · 6 Months",
     title: "Psychological Counselor and Therapist (NLP 6 Month)",
     // Slug kept from the course's earlier name, so old links keep working.
     slug: "psychological-counselor-and-therapist-pg-diploma",
@@ -117,7 +117,7 @@ export const govtCourses = [
     meta: "Classroom & Live Online · Any Graduate",
   },
   {
-    tag: "Special Education Track · 6 Months",
+    // tag: "Special Education Track · 6 Months",
     title: "Counselor and Special Child Therapist (Diploma 6 Month)",
     slug: "counselor-and-special-child-therapist-diploma-course",
     sub: "Developmental & Inclusive Framework",
@@ -130,7 +130,7 @@ export const govtCourses = [
     meta: "Clinical Visits & Seminars · Graduate / B.Ed / D.Ed",
   },
   {
-    tag: "Vocational Guidance · 2 Months",
+    // tag: "Vocational Guidance · 2 Months",
     title: "Certified Career Counselor",
     slug: "certified-career-counselor",
     sub: "Assessment & Career Guidance",
